@@ -11,16 +11,18 @@ from ravel_hls import convert
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "cnn_core"
-MODEL_DIR = ROOT / "models/amphp_oct_12"
-TRIGGER_THRESHOLD = 4.953  # Preliminary noise-rate threshold, for reporting only.
+MODEL_DIR = ROOT / "models/k7s2_depthwise_dense32_narrow"
+TRIGGER_THRESHOLD = 8.9375  # 1 Hz noise-rate threshold, for reporting only.
+INPUT_STEP = 1 / 32  # Sample step of the trigger system, ap_fixed<10,5>.
 
 model = keras.models.load_model(
-    MODEL_DIR / "run_v6_2cv_k5s3_f12_amphp.keras",
+    MODEL_DIR / "run_01_k7s2_depthwise_dense32_narrow.keras",
     custom_objects={"QConv2D": QConv2D, "QDense": QDense},
 )
 
 with np.load(
-    MODEL_DIR / "verification_data_v6_2cv_k5s3_f12_amphp.npz", allow_pickle=False
+    MODEL_DIR / "verification_data_01_k7s2_depthwise_dense32_narrow.npz",
+    allow_pickle=False,
 ) as verification:
     x = np.ascontiguousarray(verification["X"], dtype=np.float32)
     labels = verification["y"].astype(bool)
@@ -30,7 +32,13 @@ if x.ndim != 4 or x.shape[-1] != 1:
     raise ValueError(
         "verification inputs must have shape [samples, height, width, 1]"
     )
-ravel_x = np.ascontiguousarray(x[..., 0])
+
+# The core receives samples that the trigger system has already rounded and
+# saturated to +-511 steps.
+core_x = (np.clip(np.floor(x / INPUT_STEP + 0.5), -511, 511) * INPUT_STEP).astype(
+    np.float32
+)
+ravel_x = np.ascontiguousarray(core_x[..., 0])
 
 # The supplied inputs are already normalized; do not apply ADC gain here.
 keras_scores = model.predict(x, verbose=0).ravel()
@@ -50,16 +58,27 @@ project = convert(
             "IOType": "io_stream",
             "Part": "xcku5p-ffvb676-2-e",
             "ClockPeriod": 5.0,
+            "InputPrecision": "ap_fixed<10,5>",
         },
         "Optimization": {
             "TemporalPacking": 8,
             "DenseParallelism": 4,
-            "TargetII": 85,
+            "TargetII": 90,
         },
         "Verification": {"Mode": "required"},
-        "Vitis": {"Run": False},
+        # Vitis runs separately; these stages are written into build_opt.tcl.
+        "Vitis": {
+            "Run": False,
+            "Stages": {
+                "CSim": True,
+                "CoSim": True,
+                "Validation": True,
+                "Export": True,
+                "VSynth": True,
+            },
+        },
     },
-    verification_inputs=x,
+    verification_inputs=core_x,
 )
 
 # Accuracy against labels

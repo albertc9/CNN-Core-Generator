@@ -6,18 +6,18 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="cnn_core_cnn_core,hls_ip_2023_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=4.288937,HLS_SYN_LAT=73,HLS_SYN_TPT=66,HLS_SYN_MEM=161,HLS_SYN_DSP=0,HLS_SYN_FF=32246,HLS_SYN_LUT=69632,HLS_VERSION=2023_2}" *)
+(* CORE_GENERATION_INFO="cnn_core_cnn_core,hls_ip_2023_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.733437,HLS_SYN_LAT=79,HLS_SYN_TPT=69,HLS_SYN_MEM=159,HLS_SYN_DSP=0,HLS_SYN_FF=30880,HLS_SYN_LUT=68551,HLS_VERSION=2023_2}" *)
 
 module cnn_core (
         waveform_TDATA,
-        layer12_out_TDATA,
+        layer17_out_TDATA,
         ap_clk,
         ap_rst_n,
         waveform_TVALID,
         waveform_TREADY,
         ap_start,
-        layer12_out_TVALID,
-        layer12_out_TREADY,
+        layer17_out_TVALID,
+        layer17_out_TREADY,
         ap_done,
         ap_ready,
         ap_idle
@@ -25,367 +25,595 @@ module cnn_core (
 
 
 input  [511:0] waveform_TDATA;
-output  [31:0] layer12_out_TDATA;
+output  [15:0] layer17_out_TDATA;
 input   ap_clk;
 input   ap_rst_n;
 input   waveform_TVALID;
 output   waveform_TREADY;
 input   ap_start;
-output   layer12_out_TVALID;
-input   layer12_out_TREADY;
+output   layer17_out_TVALID;
+input   layer17_out_TREADY;
 output   ap_done;
 output   ap_ready;
 output   ap_idle;
 
  reg    ap_rst_n_inv;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_done;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_out;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY;
-wire   [479:0] phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din;
-wire    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read;
-wire   [911:0] shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out;
-wire    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_done;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read;
-wire   [863:0] relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_out;
-wire    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_done;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read;
-wire   [479:0] scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_out;
-wire    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read;
-wire   [31:0] dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA;
-wire    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_done;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready;
+wire   [319:0] convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_out;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write;
+wire    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_done;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_out;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read;
+wire   [431:0] phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din;
+wire    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read;
+wire   [383:0] interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din;
+wire    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_done;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read;
+wire   [255:0] shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_out;
+wire    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_done;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read;
+wire   [255:0] finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_out;
+wire    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_done;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_out;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read;
+wire   [479:0] dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din;
+wire    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_done;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_out;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read;
+wire   [351:0] relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din;
+wire    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read;
+wire   [15:0] dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA;
+wire    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID;
+wire    waveform_quantized_full_n;
+wire   [319:0] waveform_quantized_dout;
+wire   [2:0] waveform_quantized_num_data_valid;
+wire   [2:0] waveform_quantized_fifo_cap;
+wire    waveform_quantized_empty_n;
 wire    layer5_out_x4_full_n;
-wire   [479:0] layer5_out_x4_dout;
+wire   [431:0] layer5_out_x4_dout;
 wire   [2:0] layer5_out_x4_num_data_valid;
 wire   [2:0] layer5_out_x4_fifo_cap;
 wire    layer5_out_x4_empty_n;
 wire    layer7_out_full_n;
-wire   [911:0] layer7_out_dout;
+wire   [383:0] layer7_out_dout;
 wire   [2:0] layer7_out_num_data_valid;
 wire   [2:0] layer7_out_fifo_cap;
 wire    layer7_out_empty_n;
-wire    layer8_out_full_n;
-wire   [863:0] layer8_out_dout;
-wire   [2:0] layer8_out_num_data_valid;
-wire   [2:0] layer8_out_fifo_cap;
-wire    layer8_out_empty_n;
 wire    layer9_out_full_n;
-wire   [479:0] layer9_out_dout;
+wire   [255:0] layer9_out_dout;
 wire   [2:0] layer9_out_num_data_valid;
 wire   [2:0] layer9_out_fifo_cap;
 wire    layer9_out_empty_n;
-wire   [0:0] start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din;
-wire    start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n;
-wire   [0:0] start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout;
-wire    start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
-wire   [0:0] start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din;
-wire    start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n;
-wire   [0:0] start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_dout;
-wire    start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n;
-wire   [0:0] start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din;
-wire    start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n;
-wire   [0:0] start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_dout;
-wire    start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n;
-wire   [0:0] start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din;
-wire    start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n;
-wire   [0:0] start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_dout;
-wire    start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n;
+wire    layer11_out_full_n;
+wire   [255:0] layer11_out_dout;
+wire   [2:0] layer11_out_num_data_valid;
+wire   [2:0] layer11_out_fifo_cap;
+wire    layer11_out_empty_n;
+wire    layer14_out_full_n;
+wire   [479:0] layer14_out_dout;
+wire   [2:0] layer14_out_num_data_valid;
+wire   [2:0] layer14_out_fifo_cap;
+wire    layer14_out_empty_n;
+wire    layer15_out_full_n;
+wire   [351:0] layer15_out_dout;
+wire   [2:0] layer15_out_num_data_valid;
+wire   [2:0] layer15_out_fifo_cap;
+wire    layer15_out_empty_n;
+wire   [0:0] start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din;
+wire    start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n;
+wire   [0:0] start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_dout;
+wire    start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n;
+wire   [0:0] start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din;
+wire    start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n;
+wire   [0:0] start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout;
+wire    start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
+wire   [0:0] start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din;
+wire    start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n;
+wire   [0:0] start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_dout;
+wire    start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n;
+wire   [0:0] start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din;
+wire    start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n;
+wire   [0:0] start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_dout;
+wire    start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n;
+wire   [0:0] start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din;
+wire    start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n;
+wire   [0:0] start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_dout;
+wire    start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n;
+wire   [0:0] start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din;
+wire    start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n;
+wire   [0:0] start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_dout;
+wire    start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n;
+wire   [0:0] start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din;
+wire    start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n;
+wire   [0:0] start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_dout;
+wire    start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n;
 
-cnn_core_phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0(
+cnn_core_convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start),
-    .start_full_n(start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n),
-    .ap_done(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_done),
-    .ap_continue(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue),
-    .ap_idle(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle),
-    .ap_ready(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready),
-    .start_out(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_out),
-    .start_write(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write),
-    .waveform_TDATA(waveform_TDATA),
+    .ap_start(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start),
+    .start_full_n(start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n),
+    .ap_done(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_done),
+    .ap_continue(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue),
+    .ap_idle(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle),
+    .ap_ready(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready),
     .waveform_TVALID(waveform_TVALID),
-    .waveform_TREADY(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY),
-    .layer5_out_x4_din(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din),
+    .waveform_quantized_din(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din),
+    .waveform_quantized_num_data_valid(waveform_quantized_num_data_valid),
+    .waveform_quantized_fifo_cap(waveform_quantized_fifo_cap),
+    .waveform_quantized_full_n(waveform_quantized_full_n),
+    .waveform_quantized_write(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write),
+    .start_out(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_out),
+    .start_write(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write),
+    .waveform_TDATA(waveform_TDATA),
+    .waveform_TREADY(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY)
+);
+
+cnn_core_phara_pool_aligned_hybrid_p8_scheduled_cl phara_pool_aligned_hybrid_p8_scheduled_cl_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start),
+    .start_full_n(start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n),
+    .ap_done(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_done),
+    .ap_continue(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue),
+    .ap_idle(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle),
+    .ap_ready(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready),
+    .start_out(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_out),
+    .start_write(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write),
+    .waveform_quantized_dout(waveform_quantized_dout),
+    .waveform_quantized_num_data_valid(waveform_quantized_num_data_valid),
+    .waveform_quantized_fifo_cap(waveform_quantized_fifo_cap),
+    .waveform_quantized_empty_n(waveform_quantized_empty_n),
+    .waveform_quantized_read(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read),
+    .layer5_out_x4_din(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din),
     .layer5_out_x4_num_data_valid(layer5_out_x4_num_data_valid),
     .layer5_out_x4_fifo_cap(layer5_out_x4_fifo_cap),
     .layer5_out_x4_full_n(layer5_out_x4_full_n),
-    .layer5_out_x4_write(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write)
+    .layer5_out_x4_write(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write)
 );
 
-cnn_core_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0(
+cnn_core_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start),
-    .start_full_n(start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n),
-    .ap_done(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done),
-    .ap_continue(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue),
-    .ap_idle(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle),
-    .ap_ready(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready),
+    .ap_start(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start),
+    .start_full_n(start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n),
+    .ap_done(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done),
+    .ap_continue(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue),
+    .ap_idle(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle),
+    .ap_ready(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready),
+    .start_out(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out),
+    .start_write(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write),
     .layer5_out_x4_dout(layer5_out_x4_dout),
     .layer5_out_x4_num_data_valid(layer5_out_x4_num_data_valid),
     .layer5_out_x4_fifo_cap(layer5_out_x4_fifo_cap),
     .layer5_out_x4_empty_n(layer5_out_x4_empty_n),
-    .layer5_out_x4_read(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read),
-    .layer7_out_din(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din),
+    .layer5_out_x4_read(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read),
+    .layer7_out_din(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din),
     .layer7_out_num_data_valid(layer7_out_num_data_valid),
     .layer7_out_fifo_cap(layer7_out_fifo_cap),
     .layer7_out_full_n(layer7_out_full_n),
-    .layer7_out_write(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write),
-    .start_out(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out),
-    .start_write(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write)
+    .layer7_out_write(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write)
 );
 
-cnn_core_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0(
+cnn_core_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start),
-    .start_full_n(start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n),
-    .ap_done(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_done),
-    .ap_continue(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue),
-    .ap_idle(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle),
-    .ap_ready(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready),
+    .ap_start(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start),
+    .start_full_n(start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n),
+    .ap_done(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_done),
+    .ap_continue(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue),
+    .ap_idle(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle),
+    .ap_ready(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready),
     .layer7_out_dout(layer7_out_dout),
     .layer7_out_num_data_valid(layer7_out_num_data_valid),
     .layer7_out_fifo_cap(layer7_out_fifo_cap),
     .layer7_out_empty_n(layer7_out_empty_n),
-    .layer7_out_read(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read),
-    .layer8_out_din(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din),
-    .layer8_out_num_data_valid(layer8_out_num_data_valid),
-    .layer8_out_fifo_cap(layer8_out_fifo_cap),
-    .layer8_out_full_n(layer8_out_full_n),
-    .layer8_out_write(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write),
-    .start_out(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_out),
-    .start_write(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write)
-);
-
-cnn_core_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start),
-    .start_full_n(start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n),
-    .ap_done(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_done),
-    .ap_continue(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue),
-    .ap_idle(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle),
-    .ap_ready(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready),
-    .layer8_out_dout(layer8_out_dout),
-    .layer8_out_num_data_valid(layer8_out_num_data_valid),
-    .layer8_out_fifo_cap(layer8_out_fifo_cap),
-    .layer8_out_empty_n(layer8_out_empty_n),
-    .layer8_out_read(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read),
-    .layer9_out_din(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din),
+    .layer7_out_read(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read),
+    .layer9_out_din(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din),
     .layer9_out_num_data_valid(layer9_out_num_data_valid),
     .layer9_out_fifo_cap(layer9_out_fifo_cap),
     .layer9_out_full_n(layer9_out_full_n),
-    .layer9_out_write(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write),
-    .start_out(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_out),
-    .start_write(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write)
+    .layer9_out_write(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write),
+    .start_out(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_out),
+    .start_write(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write)
 );
 
-cnn_core_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0(
+cnn_core_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start),
-    .ap_done(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done),
-    .ap_continue(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue),
-    .ap_idle(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle),
-    .ap_ready(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready),
+    .ap_start(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start),
+    .start_full_n(start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n),
+    .ap_done(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_done),
+    .ap_continue(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue),
+    .ap_idle(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle),
+    .ap_ready(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready),
     .layer9_out_dout(layer9_out_dout),
     .layer9_out_num_data_valid(layer9_out_num_data_valid),
     .layer9_out_fifo_cap(layer9_out_fifo_cap),
     .layer9_out_empty_n(layer9_out_empty_n),
-    .layer9_out_read(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read),
-    .layer12_out_TDATA(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA),
-    .layer12_out_TVALID(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID),
-    .layer12_out_TREADY(layer12_out_TREADY)
+    .layer9_out_read(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read),
+    .layer11_out_din(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din),
+    .layer11_out_num_data_valid(layer11_out_num_data_valid),
+    .layer11_out_fifo_cap(layer11_out_fifo_cap),
+    .layer11_out_full_n(layer11_out_full_n),
+    .layer11_out_write(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write),
+    .start_out(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_out),
+    .start_write(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write)
 );
 
-cnn_core_fifo_w480_d4_A layer5_out_x4_U(
+cnn_core_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start),
+    .start_full_n(start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n),
+    .ap_done(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_done),
+    .ap_continue(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue),
+    .ap_idle(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle),
+    .ap_ready(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready),
+    .start_out(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_out),
+    .start_write(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write),
+    .layer11_out_dout(layer11_out_dout),
+    .layer11_out_num_data_valid(layer11_out_num_data_valid),
+    .layer11_out_fifo_cap(layer11_out_fifo_cap),
+    .layer11_out_empty_n(layer11_out_empty_n),
+    .layer11_out_read(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read),
+    .layer14_out_din(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din),
+    .layer14_out_num_data_valid(layer14_out_num_data_valid),
+    .layer14_out_fifo_cap(layer14_out_fifo_cap),
+    .layer14_out_full_n(layer14_out_full_n),
+    .layer14_out_write(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write)
+);
+
+cnn_core_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start),
+    .start_full_n(start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n),
+    .ap_done(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_done),
+    .ap_continue(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue),
+    .ap_idle(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle),
+    .ap_ready(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready),
+    .start_out(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_out),
+    .start_write(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write),
+    .layer14_out_dout(layer14_out_dout),
+    .layer14_out_num_data_valid(layer14_out_num_data_valid),
+    .layer14_out_fifo_cap(layer14_out_fifo_cap),
+    .layer14_out_empty_n(layer14_out_empty_n),
+    .layer14_out_read(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read),
+    .layer15_out_din(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din),
+    .layer15_out_num_data_valid(layer15_out_num_data_valid),
+    .layer15_out_fifo_cap(layer15_out_fifo_cap),
+    .layer15_out_full_n(layer15_out_full_n),
+    .layer15_out_write(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write)
+);
+
+cnn_core_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start),
+    .ap_done(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done),
+    .ap_continue(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue),
+    .ap_idle(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle),
+    .ap_ready(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready),
+    .layer15_out_dout(layer15_out_dout),
+    .layer15_out_num_data_valid(layer15_out_num_data_valid),
+    .layer15_out_fifo_cap(layer15_out_fifo_cap),
+    .layer15_out_empty_n(layer15_out_empty_n),
+    .layer15_out_read(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read),
+    .layer17_out_TDATA(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA),
+    .layer17_out_TVALID(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID),
+    .layer17_out_TREADY(layer17_out_TREADY)
+);
+
+cnn_core_fifo_w320_d4_A waveform_quantized_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din),
+    .if_din(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din),
+    .if_full_n(waveform_quantized_full_n),
+    .if_write(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write),
+    .if_dout(waveform_quantized_dout),
+    .if_num_data_valid(waveform_quantized_num_data_valid),
+    .if_fifo_cap(waveform_quantized_fifo_cap),
+    .if_empty_n(waveform_quantized_empty_n),
+    .if_read(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read)
+);
+
+cnn_core_fifo_w432_d4_A layer5_out_x4_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din),
     .if_full_n(layer5_out_x4_full_n),
-    .if_write(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write),
+    .if_write(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write),
     .if_dout(layer5_out_x4_dout),
     .if_num_data_valid(layer5_out_x4_num_data_valid),
     .if_fifo_cap(layer5_out_x4_fifo_cap),
     .if_empty_n(layer5_out_x4_empty_n),
-    .if_read(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read)
+    .if_read(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read)
 );
 
-cnn_core_fifo_w912_d4_A layer7_out_U(
+cnn_core_fifo_w384_d4_A layer7_out_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din),
+    .if_din(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din),
     .if_full_n(layer7_out_full_n),
-    .if_write(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write),
+    .if_write(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write),
     .if_dout(layer7_out_dout),
     .if_num_data_valid(layer7_out_num_data_valid),
     .if_fifo_cap(layer7_out_fifo_cap),
     .if_empty_n(layer7_out_empty_n),
-    .if_read(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read)
+    .if_read(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read)
 );
 
-cnn_core_fifo_w864_d4_A layer8_out_U(
+cnn_core_fifo_w256_d4_S layer9_out_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din),
-    .if_full_n(layer8_out_full_n),
-    .if_write(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write),
-    .if_dout(layer8_out_dout),
-    .if_num_data_valid(layer8_out_num_data_valid),
-    .if_fifo_cap(layer8_out_fifo_cap),
-    .if_empty_n(layer8_out_empty_n),
-    .if_read(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read)
-);
-
-cnn_core_fifo_w480_d4_A layer9_out_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .if_read_ce(1'b1),
-    .if_write_ce(1'b1),
-    .if_din(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din),
+    .if_din(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din),
     .if_full_n(layer9_out_full_n),
-    .if_write(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write),
+    .if_write(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write),
     .if_dout(layer9_out_dout),
     .if_num_data_valid(layer9_out_num_data_valid),
     .if_fifo_cap(layer9_out_fifo_cap),
     .if_empty_n(layer9_out_empty_n),
-    .if_read(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read)
+    .if_read(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read)
 );
 
-cnn_core_start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud_U(
+cnn_core_fifo_w256_d4_S layer11_out_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din),
-    .if_full_n(start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n),
-    .if_write(phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write),
-    .if_dout(start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout),
-    .if_empty_n(start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n),
-    .if_read(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready)
+    .if_din(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din),
+    .if_full_n(layer11_out_full_n),
+    .if_write(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write),
+    .if_dout(layer11_out_dout),
+    .if_num_data_valid(layer11_out_num_data_valid),
+    .if_fifo_cap(layer11_out_fifo_cap),
+    .if_empty_n(layer11_out_empty_n),
+    .if_read(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read)
 );
 
-cnn_core_start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe_U(
+cnn_core_fifo_w480_d4_A layer14_out_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din),
-    .if_full_n(start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n),
-    .if_write(shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write),
-    .if_dout(start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_dout),
-    .if_empty_n(start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n),
-    .if_read(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready)
+    .if_din(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din),
+    .if_full_n(layer14_out_full_n),
+    .if_write(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write),
+    .if_dout(layer14_out_dout),
+    .if_num_data_valid(layer14_out_num_data_valid),
+    .if_fifo_cap(layer14_out_fifo_cap),
+    .if_empty_n(layer14_out_empty_n),
+    .if_read(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read)
 );
 
-cnn_core_start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0 start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_U(
+cnn_core_fifo_w352_d4_A layer15_out_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din),
-    .if_full_n(start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n),
-    .if_write(relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write),
-    .if_dout(start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_dout),
-    .if_empty_n(start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n),
-    .if_read(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready)
+    .if_din(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din),
+    .if_full_n(layer15_out_full_n),
+    .if_write(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write),
+    .if_dout(layer15_out_dout),
+    .if_num_data_valid(layer15_out_num_data_valid),
+    .if_fifo_cap(layer15_out_fifo_cap),
+    .if_empty_n(layer15_out_empty_n),
+    .if_read(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read)
 );
 
-cnn_core_start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0 start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_U(
+cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0 start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din),
-    .if_full_n(start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n),
-    .if_write(scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write),
-    .if_dout(start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_dout),
-    .if_empty_n(start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n),
-    .if_read(dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready)
+    .if_din(start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din),
+    .if_full_n(start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n),
+    .if_write(convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write),
+    .if_dout(start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_dout),
+    .if_empty_n(start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n),
+    .if_read(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready)
 );
 
-assign ap_done = dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done;
+cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0 start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din),
+    .if_full_n(start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n),
+    .if_write(phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write),
+    .if_dout(start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout),
+    .if_empty_n(start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n),
+    .if_read(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready)
+);
 
-assign ap_idle = (shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle & scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle & relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle & phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle & dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle);
+cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0 start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din),
+    .if_full_n(start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n),
+    .if_write(interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write),
+    .if_dout(start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_dout),
+    .if_empty_n(start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n),
+    .if_read(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready)
+);
 
-assign ap_ready = phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready;
+cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0 start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din),
+    .if_full_n(start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n),
+    .if_write(shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write),
+    .if_dout(start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_dout),
+    .if_empty_n(start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n),
+    .if_read(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready)
+);
+
+cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din),
+    .if_full_n(start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n),
+    .if_write(finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write),
+    .if_dout(start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_dout),
+    .if_empty_n(start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n),
+    .if_read(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready)
+);
+
+cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din),
+    .if_full_n(start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n),
+    .if_write(dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write),
+    .if_dout(start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_dout),
+    .if_empty_n(start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n),
+    .if_read(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready)
+);
+
+cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0 start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst_n_inv),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din),
+    .if_full_n(start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n),
+    .if_write(relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write),
+    .if_dout(start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_dout),
+    .if_empty_n(start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n),
+    .if_read(dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready)
+);
+
+assign ap_done = dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done;
+
+assign ap_idle = (shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle & relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle & phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle & interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle & finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle & dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle & dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle & convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle);
+
+assign ap_ready = convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready;
 
 always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue = 1'b1;
+assign convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue = 1'b1;
 
-assign dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start = start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n;
+assign convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start = ap_start;
 
-assign layer12_out_TDATA = dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA;
+assign dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue = 1'b1;
 
-assign layer12_out_TVALID = dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID;
+assign dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start = start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n;
 
-assign phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue = 1'b1;
+assign dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue = 1'b1;
 
-assign phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start = ap_start;
+assign dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start = start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n;
 
-assign relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue = 1'b1;
+assign finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue = 1'b1;
 
-assign relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start = start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n;
+assign finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start = start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n;
 
-assign scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue = 1'b1;
+assign interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue = 1'b1;
 
-assign scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start = start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n;
+assign interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start = start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
 
-assign shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue = 1'b1;
+assign layer17_out_TDATA = dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA;
 
-assign shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start = start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
+assign layer17_out_TVALID = dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID;
 
-assign start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din = 1'b1;
+assign phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue = 1'b1;
 
-assign start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din = 1'b1;
+assign phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start = start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n;
 
-assign start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din = 1'b1;
+assign relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue = 1'b1;
 
-assign start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din = 1'b1;
+assign relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start = start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n;
 
-assign waveform_TREADY = phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY;
+assign shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue = 1'b1;
+
+assign shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start = start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n;
+
+assign start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din = 1'b1;
+
+assign start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din = 1'b1;
+
+assign start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din = 1'b1;
+
+assign start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din = 1'b1;
+
+assign start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din = 1'b1;
+
+assign start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din = 1'b1;
+
+assign start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din = 1'b1;
+
+assign waveform_TREADY = convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY;
 
 
 reg find_df_deadlock = 0;

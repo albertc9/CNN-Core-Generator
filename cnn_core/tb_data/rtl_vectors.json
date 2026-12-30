@@ -1,12 +1,12 @@
 {
   "corpus": "built_in",
   "files": {
-    "rtl_expected_words.hex": "f9507949e65c16fe0547d0beb2c029e4f401f2174367dd9c57084d4f179917b6",
-    "rtl_input_words.hex": "5817e1b960e576751f9309079959055945966d1949570e7809fce467761380ae"
+    "rtl_expected_words.hex": "e68a53e63ca044cdf81f5a6ba7f2e94abc6921e2feb2eb83254ebc91dd5221e1",
+    "rtl_input_words.hex": "8c35bc706009f742ca3510e8660fd4976b14984cf7cb415dfd411808a4940226"
   },
   "input_tdata_bits": 512,
   "input_words_per_inference": 32,
-  "output_tdata_bits": 32,
+  "output_tdata_bits": 16,
   "padding": "zero",
   "reference": "clean-hls4ml",
   "sample_count": 96,

@@ -7,6 +7,7 @@ HLS:
   IOType: io_stream
   Part: xcku5p-ffvb676-2-e
   ClockPeriod: 5.0
+  InputPrecision: ap_fixed<10,5>
   Config:
     Model:
       Precision:
@@ -63,7 +64,21 @@ HLS:
         ReuseFactor: 1
         ParallelizationFactor: 1
         ConvImplementation: LineBuffer
-      q_conv2d_1_relu:
+      q_conv2d_2_iq:
+        Trace: false
+        Precision:
+          result: auto
+      q_conv2d_2:
+        Trace: false
+        Precision:
+          result: auto
+          weight: auto
+          bias: auto
+          accum: auto
+        ReuseFactor: 1
+        ParallelizationFactor: 1
+        ConvImplementation: LineBuffer
+      q_conv2d_2_relu:
         Trace: false
         Precision:
           result: auto
@@ -93,19 +108,42 @@ HLS:
           bias: auto
           accum: auto
         ReuseFactor: 1
+      relu_hidden:
+        Trace: false
+        Precision:
+          result: auto
+          table: fixed<18,8,TRN,WRAP,0>
+        ReuseFactor: 1
+        TableSize: 1024
+      q_dense_1_iq:
+        Trace: false
+        Precision:
+          result: auto
+      q_dense_1:
+        Trace: false
+        Precision:
+          result: auto
+          weight: auto
+          bias: auto
+          accum: auto
+        ReuseFactor: 1
+      q_dense_1_oq:
+        Trace: false
+        Precision:
+          result: auto
 Optimization:
   TemporalPacking: 8
   DenseParallelism: 4
-  TargetII: 85
+  TargetII: 90
 Verification:
   Mode: required
 Vitis:
   Run: false
   Stages:
     Reset: true
-    CSim: false
+    CSim: true
     Synth: true
-    CoSim: false
-    Validation: false
-    Export: false
-    VSynth: false
+    CoSim: true
+    Validation: true
+    Export: true
+    VSynth: true

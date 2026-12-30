@@ -1,0 +1,154 @@
+
+
+================================================================
+== Vitis HLS Report for 'dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s'
+================================================================
+* Date:           Wed Dec 30 00:31:28 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        cnn_core_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: kintexuplus
+* Target device:  xcku5p-ffvb676-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  5.00 ns|  3.508 ns|     1.35 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       64|       64|  0.320 us|  0.320 us|   64|   64|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                                                           |                                                |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |                          Instance                         |                     Module                     |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_dense_matrix_short_stream_Pipeline_DenseMatrix_fu_175  |dense_matrix_short_stream_Pipeline_DenseMatrix  |       62|       62|  0.310 us|  0.310 us|   62|   62|       no|
+        +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|       2|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |       48|   128|    8917|    6432|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       -|      56|    -|
+|Register         |        -|     -|       6|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |       48|   128|    8923|    6490|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      960|  1824|  433920|  216960|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        5|     7|       2|       2|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------------------------------------+------------------------------------------------+---------+-----+------+------+-----+
+    |                          Instance                         |                     Module                     | BRAM_18K| DSP |  FF  |  LUT | URAM|
+    +-----------------------------------------------------------+------------------------------------------------+---------+-----+------+------+-----+
+    |grp_dense_matrix_short_stream_Pipeline_DenseMatrix_fu_175  |dense_matrix_short_stream_Pipeline_DenseMatrix  |       48|  128|  8917|  6432|    0|
+    +-----------------------------------------------------------+------------------------------------------------+---------+-----+------+------+-----+
+    |Total                                                      |                                                |       48|  128|  8917|  6432|    0|
+    +-----------------------------------------------------------+------------------------------------------------+---------+-----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------+----------+----+---+----+------------+------------+
+    |  Variable Name  | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |ap_block_state1  |        or|   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+    |Total            |          |   0|  0|   2|           1|           1|
+    +-----------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------+----+-----------+-----+-----------+
+    |        Name       | LUT| Input Size| Bits| Total Bits|
+    +-------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm          |  20|          4|    1|          4|
+    |ap_done            |   9|          2|    1|          2|
+    |layer11_out_read   |   9|          2|    1|          2|
+    |layer14_out_blk_n  |   9|          2|    1|          2|
+    |real_start         |   9|          2|    1|          2|
+    +-------------------+----+-----------+-----+-----------+
+    |Total              |  56|         12|    5|         12|
+    +-------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------------------------------+---+----+-----+-----------+
+    |                                  Name                                  | FF| LUT| Bits| Const Bits|
+    +------------------------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                               |  3|   0|    3|          0|
+    |ap_done_reg                                                             |  1|   0|    1|          0|
+    |grp_dense_matrix_short_stream_Pipeline_DenseMatrix_fu_175_ap_start_reg  |  1|   0|    1|          0|
+    |start_once_reg                                                          |  1|   0|    1|          0|
+    +------------------------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                                   |  6|   0|    6|          0|
+    +------------------------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------------+-----+-----+------------+-----------------------------------------------------------------------+--------------+
+|          RTL Ports         | Dir | Bits|  Protocol  |                             Source Object                             |    C Type    |
++----------------------------+-----+-----+------------+-----------------------------------------------------------------------+--------------+
+|ap_clk                      |   in|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_rst                      |   in|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_start                    |   in|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|start_full_n                |   in|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_done                     |  out|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_continue                 |   in|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_idle                     |  out|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|ap_ready                    |  out|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|start_out                   |  out|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|start_write                 |  out|    1|  ap_ctrl_hs|  dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>|  return value|
+|layer11_out_dout            |   in|  256|     ap_fifo|                                                            layer11_out|       pointer|
+|layer11_out_num_data_valid  |   in|    3|     ap_fifo|                                                            layer11_out|       pointer|
+|layer11_out_fifo_cap        |   in|    3|     ap_fifo|                                                            layer11_out|       pointer|
+|layer11_out_empty_n         |   in|    1|     ap_fifo|                                                            layer11_out|       pointer|
+|layer11_out_read            |  out|    1|     ap_fifo|                                                            layer11_out|       pointer|
+|layer14_out_din             |  out|  480|     ap_fifo|                                                            layer14_out|       pointer|
+|layer14_out_num_data_valid  |   in|    3|     ap_fifo|                                                            layer14_out|       pointer|
+|layer14_out_fifo_cap        |   in|    3|     ap_fifo|                                                            layer14_out|       pointer|
+|layer14_out_full_n          |   in|    1|     ap_fifo|                                                            layer14_out|       pointer|
+|layer14_out_write           |  out|    1|     ap_fifo|                                                            layer14_out|       pointer|
++----------------------------+-----+-----+------------+-----------------------------------------------------------------------+--------------+
+

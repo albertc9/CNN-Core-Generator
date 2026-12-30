@@ -8,8 +8,8 @@
 #include "defines.h"
 
 void cnn_core(
-    hls::stream<waveform_x8_t> &waveform,
-    hls::stream<result_t> &layer12_out
+    hls::stream<waveform_fixed_x8_t> &waveform,
+    hls::stream<result_t> &layer17_out
 );
 
 #endif

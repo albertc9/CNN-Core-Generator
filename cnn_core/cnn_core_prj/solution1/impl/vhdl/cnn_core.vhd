@@ -11,14 +11,14 @@ use IEEE.numeric_std.all;
 entity cnn_core is
 port (
     waveform_TDATA : IN STD_LOGIC_VECTOR (511 downto 0);
-    layer12_out_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
+    layer17_out_TDATA : OUT STD_LOGIC_VECTOR (15 downto 0);
     ap_clk : IN STD_LOGIC;
     ap_rst_n : IN STD_LOGIC;
     waveform_TVALID : IN STD_LOGIC;
     waveform_TREADY : OUT STD_LOGIC;
     ap_start : IN STD_LOGIC;
-    layer12_out_TVALID : OUT STD_LOGIC;
-    layer12_out_TREADY : IN STD_LOGIC;
+    layer17_out_TVALID : OUT STD_LOGIC;
+    layer17_out_TREADY : IN STD_LOGIC;
     ap_done : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC );
@@ -28,97 +28,177 @@ end;
 architecture behav of cnn_core is 
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "cnn_core_cnn_core,hls_ip_2023_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=4.288937,HLS_SYN_LAT=73,HLS_SYN_TPT=66,HLS_SYN_MEM=161,HLS_SYN_DSP=0,HLS_SYN_FF=32246,HLS_SYN_LUT=69632,HLS_VERSION=2023_2}";
+    "cnn_core_cnn_core,hls_ip_2023_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcku5p-ffvb676-2-e,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=dataflow,HLS_SYN_CLOCK=5.733437,HLS_SYN_LAT=79,HLS_SYN_TPT=69,HLS_SYN_MEM=159,HLS_SYN_DSP=0,HLS_SYN_FF=30880,HLS_SYN_LUT=68551,HLS_VERSION=2023_2}";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
 
     signal ap_rst_n_inv : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_done : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_out : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY : STD_LOGIC;
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din : STD_LOGIC_VECTOR (479 downto 0);
-    signal phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din : STD_LOGIC_VECTOR (911 downto 0);
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out : STD_LOGIC;
-    signal shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_done : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din : STD_LOGIC_VECTOR (863 downto 0);
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_out : STD_LOGIC;
-    signal relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_done : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din : STD_LOGIC_VECTOR (479 downto 0);
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_out : STD_LOGIC;
-    signal scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read : STD_LOGIC;
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA : STD_LOGIC_VECTOR (31 downto 0);
-    signal dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_done : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din : STD_LOGIC_VECTOR (319 downto 0);
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_out : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write : STD_LOGIC;
+    signal convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_done : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_out : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read : STD_LOGIC;
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din : STD_LOGIC_VECTOR (431 downto 0);
+    signal phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read : STD_LOGIC;
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din : STD_LOGIC_VECTOR (383 downto 0);
+    signal interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_done : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din : STD_LOGIC_VECTOR (255 downto 0);
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_out : STD_LOGIC;
+    signal shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_done : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din : STD_LOGIC_VECTOR (255 downto 0);
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_out : STD_LOGIC;
+    signal finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_done : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_out : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read : STD_LOGIC;
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din : STD_LOGIC_VECTOR (479 downto 0);
+    signal dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_done : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_out : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read : STD_LOGIC;
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din : STD_LOGIC_VECTOR (351 downto 0);
+    signal relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read : STD_LOGIC;
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA : STD_LOGIC_VECTOR (15 downto 0);
+    signal dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID : STD_LOGIC;
+    signal waveform_quantized_full_n : STD_LOGIC;
+    signal waveform_quantized_dout : STD_LOGIC_VECTOR (319 downto 0);
+    signal waveform_quantized_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal waveform_quantized_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal waveform_quantized_empty_n : STD_LOGIC;
     signal layer5_out_x4_full_n : STD_LOGIC;
-    signal layer5_out_x4_dout : STD_LOGIC_VECTOR (479 downto 0);
+    signal layer5_out_x4_dout : STD_LOGIC_VECTOR (431 downto 0);
     signal layer5_out_x4_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal layer5_out_x4_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal layer5_out_x4_empty_n : STD_LOGIC;
     signal layer7_out_full_n : STD_LOGIC;
-    signal layer7_out_dout : STD_LOGIC_VECTOR (911 downto 0);
+    signal layer7_out_dout : STD_LOGIC_VECTOR (383 downto 0);
     signal layer7_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal layer7_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal layer7_out_empty_n : STD_LOGIC;
-    signal layer8_out_full_n : STD_LOGIC;
-    signal layer8_out_dout : STD_LOGIC_VECTOR (863 downto 0);
-    signal layer8_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal layer8_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal layer8_out_empty_n : STD_LOGIC;
     signal layer9_out_full_n : STD_LOGIC;
-    signal layer9_out_dout : STD_LOGIC_VECTOR (479 downto 0);
+    signal layer9_out_dout : STD_LOGIC_VECTOR (255 downto 0);
     signal layer9_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal layer9_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal layer9_out_empty_n : STD_LOGIC;
-    signal start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n : STD_LOGIC;
-    signal start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n : STD_LOGIC;
-    signal start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n : STD_LOGIC;
-    signal start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n : STD_LOGIC;
-    signal start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n : STD_LOGIC;
-    signal start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n : STD_LOGIC;
-    signal start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n : STD_LOGIC;
-    signal start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n : STD_LOGIC;
+    signal layer11_out_full_n : STD_LOGIC;
+    signal layer11_out_dout : STD_LOGIC_VECTOR (255 downto 0);
+    signal layer11_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer11_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer11_out_empty_n : STD_LOGIC;
+    signal layer14_out_full_n : STD_LOGIC;
+    signal layer14_out_dout : STD_LOGIC_VECTOR (479 downto 0);
+    signal layer14_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer14_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer14_out_empty_n : STD_LOGIC;
+    signal layer15_out_full_n : STD_LOGIC;
+    signal layer15_out_dout : STD_LOGIC_VECTOR (351 downto 0);
+    signal layer15_out_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer15_out_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal layer15_out_empty_n : STD_LOGIC;
+    signal start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n : STD_LOGIC;
+    signal start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n : STD_LOGIC;
+    signal start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n : STD_LOGIC;
+    signal start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n : STD_LOGIC;
+    signal start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n : STD_LOGIC;
+    signal start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n : STD_LOGIC;
+    signal start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n : STD_LOGIC;
+    signal start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n : STD_LOGIC;
+    signal start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n : STD_LOGIC;
+    signal start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n : STD_LOGIC;
+    signal start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n : STD_LOGIC;
+    signal start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n : STD_LOGIC;
+    signal start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n : STD_LOGIC;
+    signal start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n : STD_LOGIC;
 
-    component cnn_core_phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s IS
+    component cnn_core_convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        waveform_TVALID : IN STD_LOGIC;
+        waveform_quantized_din : OUT STD_LOGIC_VECTOR (319 downto 0);
+        waveform_quantized_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        waveform_quantized_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        waveform_quantized_full_n : IN STD_LOGIC;
+        waveform_quantized_write : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
+        waveform_TDATA : IN STD_LOGIC_VECTOR (511 downto 0);
+        waveform_TREADY : OUT STD_LOGIC );
+    end component;
+
+
+    component cnn_core_phara_pool_aligned_hybrid_p8_scheduled_cl IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -130,10 +210,12 @@ architecture behav of cnn_core is
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        waveform_TDATA : IN STD_LOGIC_VECTOR (511 downto 0);
-        waveform_TVALID : IN STD_LOGIC;
-        waveform_TREADY : OUT STD_LOGIC;
-        layer5_out_x4_din : OUT STD_LOGIC_VECTOR (479 downto 0);
+        waveform_quantized_dout : IN STD_LOGIC_VECTOR (319 downto 0);
+        waveform_quantized_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        waveform_quantized_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        waveform_quantized_empty_n : IN STD_LOGIC;
+        waveform_quantized_read : OUT STD_LOGIC;
+        layer5_out_x4_din : OUT STD_LOGIC_VECTOR (431 downto 0);
         layer5_out_x4_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         layer5_out_x4_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         layer5_out_x4_full_n : IN STD_LOGIC;
@@ -141,7 +223,7 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s IS
+    component cnn_core_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -151,22 +233,22 @@ architecture behav of cnn_core is
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        layer5_out_x4_dout : IN STD_LOGIC_VECTOR (479 downto 0);
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
+        layer5_out_x4_dout : IN STD_LOGIC_VECTOR (431 downto 0);
         layer5_out_x4_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         layer5_out_x4_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         layer5_out_x4_empty_n : IN STD_LOGIC;
         layer5_out_x4_read : OUT STD_LOGIC;
-        layer7_out_din : OUT STD_LOGIC_VECTOR (911 downto 0);
+        layer7_out_din : OUT STD_LOGIC_VECTOR (383 downto 0);
         layer7_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         layer7_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         layer7_out_full_n : IN STD_LOGIC;
-        layer7_out_write : OUT STD_LOGIC;
-        start_out : OUT STD_LOGIC;
-        start_write : OUT STD_LOGIC );
+        layer7_out_write : OUT STD_LOGIC );
     end component;
 
 
-    component cnn_core_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s IS
+    component cnn_core_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -176,37 +258,12 @@ architecture behav of cnn_core is
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        layer7_out_dout : IN STD_LOGIC_VECTOR (911 downto 0);
+        layer7_out_dout : IN STD_LOGIC_VECTOR (383 downto 0);
         layer7_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         layer7_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         layer7_out_empty_n : IN STD_LOGIC;
         layer7_out_read : OUT STD_LOGIC;
-        layer8_out_din : OUT STD_LOGIC_VECTOR (863 downto 0);
-        layer8_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer8_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer8_out_full_n : IN STD_LOGIC;
-        layer8_out_write : OUT STD_LOGIC;
-        start_out : OUT STD_LOGIC;
-        start_write : OUT STD_LOGIC );
-    end component;
-
-
-    component cnn_core_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s IS
-    port (
-        ap_clk : IN STD_LOGIC;
-        ap_rst : IN STD_LOGIC;
-        ap_start : IN STD_LOGIC;
-        start_full_n : IN STD_LOGIC;
-        ap_done : OUT STD_LOGIC;
-        ap_continue : IN STD_LOGIC;
-        ap_idle : OUT STD_LOGIC;
-        ap_ready : OUT STD_LOGIC;
-        layer8_out_dout : IN STD_LOGIC_VECTOR (863 downto 0);
-        layer8_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer8_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer8_out_empty_n : IN STD_LOGIC;
-        layer8_out_read : OUT STD_LOGIC;
-        layer9_out_din : OUT STD_LOGIC_VECTOR (479 downto 0);
+        layer9_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
         layer9_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         layer9_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         layer9_out_full_n : IN STD_LOGIC;
@@ -216,7 +273,82 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s IS
+    component cnn_core_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        layer9_out_dout : IN STD_LOGIC_VECTOR (255 downto 0);
+        layer9_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer9_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer9_out_empty_n : IN STD_LOGIC;
+        layer9_out_read : OUT STD_LOGIC;
+        layer11_out_din : OUT STD_LOGIC_VECTOR (255 downto 0);
+        layer11_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer11_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer11_out_full_n : IN STD_LOGIC;
+        layer11_out_write : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC );
+    end component;
+
+
+    component cnn_core_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
+        layer11_out_dout : IN STD_LOGIC_VECTOR (255 downto 0);
+        layer11_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer11_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer11_out_empty_n : IN STD_LOGIC;
+        layer11_out_read : OUT STD_LOGIC;
+        layer14_out_din : OUT STD_LOGIC_VECTOR (479 downto 0);
+        layer14_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer14_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer14_out_full_n : IN STD_LOGIC;
+        layer14_out_write : OUT STD_LOGIC );
+    end component;
+
+
+    component cnn_core_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
+        layer14_out_dout : IN STD_LOGIC_VECTOR (479 downto 0);
+        layer14_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer14_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer14_out_empty_n : IN STD_LOGIC;
+        layer14_out_read : OUT STD_LOGIC;
+        layer15_out_din : OUT STD_LOGIC_VECTOR (351 downto 0);
+        layer15_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer15_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer15_out_full_n : IN STD_LOGIC;
+        layer15_out_write : OUT STD_LOGIC );
+    end component;
+
+
+    component cnn_core_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -225,14 +357,82 @@ architecture behav of cnn_core is
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        layer9_out_dout : IN STD_LOGIC_VECTOR (479 downto 0);
-        layer9_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer9_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        layer9_out_empty_n : IN STD_LOGIC;
-        layer9_out_read : OUT STD_LOGIC;
-        layer12_out_TDATA : OUT STD_LOGIC_VECTOR (31 downto 0);
-        layer12_out_TVALID : OUT STD_LOGIC;
-        layer12_out_TREADY : IN STD_LOGIC );
+        layer15_out_dout : IN STD_LOGIC_VECTOR (351 downto 0);
+        layer15_out_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer15_out_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        layer15_out_empty_n : IN STD_LOGIC;
+        layer15_out_read : OUT STD_LOGIC;
+        layer17_out_TDATA : OUT STD_LOGIC_VECTOR (15 downto 0);
+        layer17_out_TVALID : OUT STD_LOGIC;
+        layer17_out_TREADY : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_fifo_w320_d4_A IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (319 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (319 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_fifo_w432_d4_A IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (431 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (431 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_fifo_w384_d4_A IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (383 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (383 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_fifo_w256_d4_S IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (255 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (255 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
     end component;
 
 
@@ -253,16 +453,16 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_fifo_w912_d4_A IS
+    component cnn_core_fifo_w352_d4_A IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (911 downto 0);
+        if_din : IN STD_LOGIC_VECTOR (351 downto 0);
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (911 downto 0);
+        if_dout : OUT STD_LOGIC_VECTOR (351 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_empty_n : OUT STD_LOGIC;
@@ -270,24 +470,7 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_fifo_w864_d4_A IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (863 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (863 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
-    component cnn_core_start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud IS
+    component cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -302,7 +485,7 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe IS
+    component cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -317,7 +500,7 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0 IS
+    component cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -332,7 +515,52 @@ architecture behav of cnn_core is
     end component;
 
 
-    component cnn_core_start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0 IS
+    component cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0 IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (0 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (0 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (0 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (0 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (0 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (0 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -349,253 +577,415 @@ architecture behav of cnn_core is
 
 
 begin
-    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0 : component cnn_core_phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s
+    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0 : component cnn_core_convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start,
-        start_full_n => start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n,
-        ap_done => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_done,
-        ap_continue => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue,
-        ap_idle => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle,
-        ap_ready => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready,
-        start_out => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_out,
-        start_write => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write,
-        waveform_TDATA => waveform_TDATA,
+        ap_start => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start,
+        start_full_n => start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n,
+        ap_done => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_done,
+        ap_continue => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue,
+        ap_idle => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle,
+        ap_ready => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready,
         waveform_TVALID => waveform_TVALID,
-        waveform_TREADY => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY,
-        layer5_out_x4_din => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din,
+        waveform_quantized_din => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din,
+        waveform_quantized_num_data_valid => waveform_quantized_num_data_valid,
+        waveform_quantized_fifo_cap => waveform_quantized_fifo_cap,
+        waveform_quantized_full_n => waveform_quantized_full_n,
+        waveform_quantized_write => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write,
+        start_out => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_out,
+        start_write => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write,
+        waveform_TDATA => waveform_TDATA,
+        waveform_TREADY => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY);
+
+    phara_pool_aligned_hybrid_p8_scheduled_cl_U0 : component cnn_core_phara_pool_aligned_hybrid_p8_scheduled_cl
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst_n_inv,
+        ap_start => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start,
+        start_full_n => start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n,
+        ap_done => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_done,
+        ap_continue => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue,
+        ap_idle => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle,
+        ap_ready => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready,
+        start_out => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_out,
+        start_write => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write,
+        waveform_quantized_dout => waveform_quantized_dout,
+        waveform_quantized_num_data_valid => waveform_quantized_num_data_valid,
+        waveform_quantized_fifo_cap => waveform_quantized_fifo_cap,
+        waveform_quantized_empty_n => waveform_quantized_empty_n,
+        waveform_quantized_read => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read,
+        layer5_out_x4_din => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din,
         layer5_out_x4_num_data_valid => layer5_out_x4_num_data_valid,
         layer5_out_x4_fifo_cap => layer5_out_x4_fifo_cap,
         layer5_out_x4_full_n => layer5_out_x4_full_n,
-        layer5_out_x4_write => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write);
+        layer5_out_x4_write => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write);
 
-    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0 : component cnn_core_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s
+    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0 : component cnn_core_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start,
-        start_full_n => start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n,
-        ap_done => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done,
-        ap_continue => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue,
-        ap_idle => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle,
-        ap_ready => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready,
+        ap_start => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start,
+        start_full_n => start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n,
+        ap_done => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_done,
+        ap_continue => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue,
+        ap_idle => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle,
+        ap_ready => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready,
+        start_out => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out,
+        start_write => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write,
         layer5_out_x4_dout => layer5_out_x4_dout,
         layer5_out_x4_num_data_valid => layer5_out_x4_num_data_valid,
         layer5_out_x4_fifo_cap => layer5_out_x4_fifo_cap,
         layer5_out_x4_empty_n => layer5_out_x4_empty_n,
-        layer5_out_x4_read => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read,
-        layer7_out_din => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din,
+        layer5_out_x4_read => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read,
+        layer7_out_din => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din,
         layer7_out_num_data_valid => layer7_out_num_data_valid,
         layer7_out_fifo_cap => layer7_out_fifo_cap,
         layer7_out_full_n => layer7_out_full_n,
-        layer7_out_write => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write,
-        start_out => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_out,
-        start_write => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write);
+        layer7_out_write => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write);
 
-    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0 : component cnn_core_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s
+    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0 : component cnn_core_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start,
-        start_full_n => start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n,
-        ap_done => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_done,
-        ap_continue => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue,
-        ap_idle => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle,
-        ap_ready => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready,
+        ap_start => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start,
+        start_full_n => start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n,
+        ap_done => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_done,
+        ap_continue => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue,
+        ap_idle => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle,
+        ap_ready => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready,
         layer7_out_dout => layer7_out_dout,
         layer7_out_num_data_valid => layer7_out_num_data_valid,
         layer7_out_fifo_cap => layer7_out_fifo_cap,
         layer7_out_empty_n => layer7_out_empty_n,
-        layer7_out_read => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read,
-        layer8_out_din => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din,
-        layer8_out_num_data_valid => layer8_out_num_data_valid,
-        layer8_out_fifo_cap => layer8_out_fifo_cap,
-        layer8_out_full_n => layer8_out_full_n,
-        layer8_out_write => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write,
-        start_out => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_out,
-        start_write => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write);
-
-    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0 : component cnn_core_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s
-    port map (
-        ap_clk => ap_clk,
-        ap_rst => ap_rst_n_inv,
-        ap_start => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start,
-        start_full_n => start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n,
-        ap_done => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_done,
-        ap_continue => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue,
-        ap_idle => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle,
-        ap_ready => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready,
-        layer8_out_dout => layer8_out_dout,
-        layer8_out_num_data_valid => layer8_out_num_data_valid,
-        layer8_out_fifo_cap => layer8_out_fifo_cap,
-        layer8_out_empty_n => layer8_out_empty_n,
-        layer8_out_read => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read,
-        layer9_out_din => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din,
+        layer7_out_read => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read,
+        layer9_out_din => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din,
         layer9_out_num_data_valid => layer9_out_num_data_valid,
         layer9_out_fifo_cap => layer9_out_fifo_cap,
         layer9_out_full_n => layer9_out_full_n,
-        layer9_out_write => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write,
-        start_out => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_out,
-        start_write => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write);
+        layer9_out_write => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write,
+        start_out => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_out,
+        start_write => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write);
 
-    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0 : component cnn_core_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s
+    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0 : component cnn_core_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start,
-        ap_done => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done,
-        ap_continue => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue,
-        ap_idle => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle,
-        ap_ready => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready,
+        ap_start => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start,
+        start_full_n => start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n,
+        ap_done => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_done,
+        ap_continue => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue,
+        ap_idle => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle,
+        ap_ready => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready,
         layer9_out_dout => layer9_out_dout,
         layer9_out_num_data_valid => layer9_out_num_data_valid,
         layer9_out_fifo_cap => layer9_out_fifo_cap,
         layer9_out_empty_n => layer9_out_empty_n,
-        layer9_out_read => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read,
-        layer12_out_TDATA => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA,
-        layer12_out_TVALID => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID,
-        layer12_out_TREADY => layer12_out_TREADY);
+        layer9_out_read => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read,
+        layer11_out_din => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din,
+        layer11_out_num_data_valid => layer11_out_num_data_valid,
+        layer11_out_fifo_cap => layer11_out_fifo_cap,
+        layer11_out_full_n => layer11_out_full_n,
+        layer11_out_write => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write,
+        start_out => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_out,
+        start_write => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write);
 
-    layer5_out_x4_U : component cnn_core_fifo_w480_d4_A
+    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0 : component cnn_core_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst_n_inv,
+        ap_start => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start,
+        start_full_n => start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n,
+        ap_done => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_done,
+        ap_continue => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue,
+        ap_idle => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle,
+        ap_ready => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready,
+        start_out => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_out,
+        start_write => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write,
+        layer11_out_dout => layer11_out_dout,
+        layer11_out_num_data_valid => layer11_out_num_data_valid,
+        layer11_out_fifo_cap => layer11_out_fifo_cap,
+        layer11_out_empty_n => layer11_out_empty_n,
+        layer11_out_read => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read,
+        layer14_out_din => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din,
+        layer14_out_num_data_valid => layer14_out_num_data_valid,
+        layer14_out_fifo_cap => layer14_out_fifo_cap,
+        layer14_out_full_n => layer14_out_full_n,
+        layer14_out_write => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write);
+
+    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0 : component cnn_core_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst_n_inv,
+        ap_start => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start,
+        start_full_n => start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n,
+        ap_done => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_done,
+        ap_continue => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue,
+        ap_idle => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle,
+        ap_ready => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready,
+        start_out => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_out,
+        start_write => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write,
+        layer14_out_dout => layer14_out_dout,
+        layer14_out_num_data_valid => layer14_out_num_data_valid,
+        layer14_out_fifo_cap => layer14_out_fifo_cap,
+        layer14_out_empty_n => layer14_out_empty_n,
+        layer14_out_read => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read,
+        layer15_out_din => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din,
+        layer15_out_num_data_valid => layer15_out_num_data_valid,
+        layer15_out_fifo_cap => layer15_out_fifo_cap,
+        layer15_out_full_n => layer15_out_full_n,
+        layer15_out_write => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write);
+
+    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0 : component cnn_core_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst_n_inv,
+        ap_start => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start,
+        ap_done => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done,
+        ap_continue => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue,
+        ap_idle => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle,
+        ap_ready => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready,
+        layer15_out_dout => layer15_out_dout,
+        layer15_out_num_data_valid => layer15_out_num_data_valid,
+        layer15_out_fifo_cap => layer15_out_fifo_cap,
+        layer15_out_empty_n => layer15_out_empty_n,
+        layer15_out_read => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read,
+        layer17_out_TDATA => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA,
+        layer17_out_TVALID => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID,
+        layer17_out_TREADY => layer17_out_TREADY);
+
+    waveform_quantized_U : component cnn_core_fifo_w320_d4_A
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_din,
+        if_din => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_din,
+        if_full_n => waveform_quantized_full_n,
+        if_write => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_quantized_write,
+        if_dout => waveform_quantized_dout,
+        if_num_data_valid => waveform_quantized_num_data_valid,
+        if_fifo_cap => waveform_quantized_fifo_cap,
+        if_empty_n => waveform_quantized_empty_n,
+        if_read => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_waveform_quantized_read);
+
+    layer5_out_x4_U : component cnn_core_fifo_w432_d4_A
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_din,
         if_full_n => layer5_out_x4_full_n,
-        if_write => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_layer5_out_x4_write,
+        if_write => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_layer5_out_x4_write,
         if_dout => layer5_out_x4_dout,
         if_num_data_valid => layer5_out_x4_num_data_valid,
         if_fifo_cap => layer5_out_x4_fifo_cap,
         if_empty_n => layer5_out_x4_empty_n,
-        if_read => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read);
+        if_read => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer5_out_x4_read);
 
-    layer7_out_U : component cnn_core_fifo_w912_d4_A
+    layer7_out_U : component cnn_core_fifo_w384_d4_A
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din,
+        if_din => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_din,
         if_full_n => layer7_out_full_n,
-        if_write => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write,
+        if_write => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_layer7_out_write,
         if_dout => layer7_out_dout,
         if_num_data_valid => layer7_out_num_data_valid,
         if_fifo_cap => layer7_out_fifo_cap,
         if_empty_n => layer7_out_empty_n,
-        if_read => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer7_out_read);
+        if_read => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer7_out_read);
 
-    layer8_out_U : component cnn_core_fifo_w864_d4_A
+    layer9_out_U : component cnn_core_fifo_w256_d4_S
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_din,
-        if_full_n => layer8_out_full_n,
-        if_write => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_layer8_out_write,
-        if_dout => layer8_out_dout,
-        if_num_data_valid => layer8_out_num_data_valid,
-        if_fifo_cap => layer8_out_fifo_cap,
-        if_empty_n => layer8_out_empty_n,
-        if_read => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer8_out_read);
-
-    layer9_out_U : component cnn_core_fifo_w480_d4_A
-    port map (
-        clk => ap_clk,
-        reset => ap_rst_n_inv,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_din,
+        if_din => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_din,
         if_full_n => layer9_out_full_n,
-        if_write => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_layer9_out_write,
+        if_write => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_layer9_out_write,
         if_dout => layer9_out_dout,
         if_num_data_valid => layer9_out_num_data_valid,
         if_fifo_cap => layer9_out_fifo_cap,
         if_empty_n => layer9_out_empty_n,
-        if_read => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer9_out_read);
+        if_read => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer9_out_read);
 
-    start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud_U : component cnn_core_start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud
+    layer11_out_U : component cnn_core_fifo_w256_d4_S
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din,
-        if_full_n => start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n,
-        if_write => phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_start_write,
-        if_dout => start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout,
-        if_empty_n => start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n,
-        if_read => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready);
+        if_din => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_din,
+        if_full_n => layer11_out_full_n,
+        if_write => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_layer11_out_write,
+        if_dout => layer11_out_dout,
+        if_num_data_valid => layer11_out_num_data_valid,
+        if_fifo_cap => layer11_out_fifo_cap,
+        if_empty_n => layer11_out_empty_n,
+        if_read => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer11_out_read);
 
-    start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe_U : component cnn_core_start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe
+    layer14_out_U : component cnn_core_fifo_w480_d4_A
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din,
-        if_full_n => start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_full_n,
-        if_write => shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write,
-        if_dout => start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_dout,
-        if_empty_n => start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n,
-        if_read => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_ready);
+        if_din => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_din,
+        if_full_n => layer14_out_full_n,
+        if_write => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_layer14_out_write,
+        if_dout => layer14_out_dout,
+        if_num_data_valid => layer14_out_num_data_valid,
+        if_fifo_cap => layer14_out_fifo_cap,
+        if_empty_n => layer14_out_empty_n,
+        if_read => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer14_out_read);
 
-    start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_U : component cnn_core_start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0
+    layer15_out_U : component cnn_core_fifo_w352_d4_A
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din,
-        if_full_n => start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_full_n,
-        if_write => relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_start_write,
-        if_dout => start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_dout,
-        if_empty_n => start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n,
-        if_read => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_ready);
+        if_din => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_din,
+        if_full_n => layer15_out_full_n,
+        if_write => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_layer15_out_write,
+        if_dout => layer15_out_dout,
+        if_num_data_valid => layer15_out_num_data_valid,
+        if_fifo_cap => layer15_out_fifo_cap,
+        if_empty_n => layer15_out_empty_n,
+        if_read => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer15_out_read);
 
-    start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_U : component cnn_core_start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0
+    start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_U : component cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din,
-        if_full_n => start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_full_n,
-        if_write => scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_start_write,
-        if_dout => start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_dout,
-        if_empty_n => start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n,
-        if_read => dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_ready);
+        if_din => start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din,
+        if_full_n => start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_full_n,
+        if_write => convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_start_write,
+        if_dout => start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_dout,
+        if_empty_n => start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n,
+        if_read => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_ready);
+
+    start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_U : component cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din,
+        if_full_n => start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_full_n,
+        if_write => phara_pool_aligned_hybrid_p8_scheduled_cl_U0_start_write,
+        if_dout => start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_dout,
+        if_empty_n => start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n,
+        if_read => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_ready);
+
+    start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_U : component cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din,
+        if_full_n => start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_full_n,
+        if_write => interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_start_write,
+        if_dout => start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_dout,
+        if_empty_n => start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n,
+        if_read => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_ready);
+
+    start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_U : component cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din,
+        if_full_n => start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_full_n,
+        if_write => shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_start_write,
+        if_dout => start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_dout,
+        if_empty_n => start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n,
+        if_read => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_ready);
+
+    start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC_U : component cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din,
+        if_full_n => start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_full_n,
+        if_write => finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_start_write,
+        if_dout => start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_dout,
+        if_empty_n => start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n,
+        if_read => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_ready);
+
+    start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM_U : component cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din,
+        if_full_n => start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_full_n,
+        if_write => dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_start_write,
+        if_dout => start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_dout,
+        if_empty_n => start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n,
+        if_read => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_ready);
+
+    start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_U : component cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0
+    port map (
+        clk => ap_clk,
+        reset => ap_rst_n_inv,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din,
+        if_full_n => start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_full_n,
+        if_write => relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_start_write,
+        if_dout => start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_dout,
+        if_empty_n => start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n,
+        if_read => dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_ready);
 
 
 
 
-    ap_done <= dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_done;
-    ap_idle <= (shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle and scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_idle and relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_idle and phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_idle and dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_idle);
-    ap_ready <= phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_ready;
+    ap_done <= dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_done;
+    ap_idle <= (shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_idle and relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_idle and phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_idle and interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_idle and finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_idle and dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_idle and dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_idle and convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_idle);
+    ap_ready <= convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_ready;
 
     ap_rst_n_inv_assign_proc : process(ap_rst_n)
     begin
                 ap_rst_n_inv <= not(ap_rst_n);
     end process;
 
-    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_continue <= ap_const_logic_1;
-    dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_ap_start <= start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_empty_n;
-    layer12_out_TDATA <= dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TDATA;
-    layer12_out_TVALID <= dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_layer12_out_TVALID;
-    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_continue <= ap_const_logic_1;
-    phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_ap_start <= ap_start;
-    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_continue <= ap_const_logic_1;
-    relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_ap_start <= start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_empty_n;
-    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_continue <= ap_const_logic_1;
-    scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_ap_start <= start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_empty_n;
-    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue <= ap_const_logic_1;
-    shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start <= start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
-    start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    waveform_TREADY <= phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_U0_waveform_TREADY;
+    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_continue <= ap_const_logic_1;
+    convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_ap_start <= ap_start;
+    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_continue <= ap_const_logic_1;
+    dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_ap_start <= start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_empty_n;
+    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_continue <= ap_const_logic_1;
+    dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_ap_start <= start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_empty_n;
+    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_continue <= ap_const_logic_1;
+    finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_ap_start <= start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_empty_n;
+    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_continue <= ap_const_logic_1;
+    interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_ap_start <= start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_empty_n;
+    layer17_out_TDATA <= dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TDATA;
+    layer17_out_TVALID <= dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_layer17_out_TVALID;
+    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_continue <= ap_const_logic_1;
+    phara_pool_aligned_hybrid_p8_scheduled_cl_U0_ap_start <= start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_empty_n;
+    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_continue <= ap_const_logic_1;
+    relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_ap_start <= start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_empty_n;
+    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_continue <= ap_const_logic_1;
+    shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_ap_start <= start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_empty_n;
+    start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    waveform_TREADY <= convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_U0_waveform_TREADY;
 end behav;

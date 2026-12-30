@@ -3,12 +3,21 @@
 #include "hls_stream.h"
 #include "nnet_mult.h"
 namespace ravel {
+// What a convolution writes: its own type, unless its stage finishes the
+// values of the following operations here and specializes this type.
+template<class CONFIG, class RESULT> struct convolution_output {
+    typedef RESULT type;
+    static RESULT finish(type value) {
+        #pragma HLS INLINE
+        return value;
+    }
+};
 template<class IN, class OUT, class CONFIG, unsigned POSITIONS>
 void scheduled_conv(hls::stream<IN>& input, hls::stream<OUT>& output,
                     typename CONFIG::weight_t weights[CONFIG::filt_height * CONFIG::n_chan * CONFIG::n_filt],
                     typename CONFIG::bias_t biases[CONFIG::n_filt]) {
     typedef typename IN::value_type scalar;
-    typedef typename OUT::value_type result;
+    typedef convolution_output<CONFIG, typename OUT::value_type> written;
     typedef typename CONFIG::mult_config MULT;
     static_assert(CONFIG::filt_width == 1 && CONFIG::stride_width == 1, "Temporal windows required");
     static_assert(CONFIG::in_width % POSITIONS == 0, "Positions must divide the row");
@@ -72,7 +81,7 @@ WindowWords:
                 }
                 for (unsigned f = 0; f < MULT::n_out; ++f) {
                     #pragma HLS UNROLL
-                    outgoing[position * CONFIG::n_filt + f] = nnet::cast<scalar, result, MULT>(sums[f]);
+                    outgoing[position * CONFIG::n_filt + f] = written::finish(nnet::cast<scalar, typename written::type, MULT>(sums[f]));
                 }
             }
             output.write(outgoing);
@@ -100,6 +109,35 @@ PoolWords:
                 #pragma HLS UNROLL
                 // hls4ml max-pool compares values after the pool accumulator cast.
                 typename CONFIG::accum_t value = incoming[position * CONFIG::n_filt + f];
+                if (row % CONFIG::pool_height == 0 || value > maxima[column + position][f])
+                    maxima[column + position][f] = value;
+                outgoing[position * CONFIG::n_filt + f] = maxima[column + position][f];
+            }
+        }
+        if ((row + 1) % CONFIG::pool_height == 0) output.write(outgoing);
+    }
+}
+
+// The same pool over values that already have the type it writes.
+template<class WORD, class CONFIG, unsigned POSITIONS>
+void finished_pool(hls::stream<WORD>& input, hls::stream<WORD>& output) {
+    static_assert(CONFIG::pool_height == CONFIG::stride_height && CONFIG::pool_width == 1, "Nonoverlapping temporal pool required");
+    static_assert(WORD::size == POSITIONS * CONFIG::n_filt, "Pool lane contract");
+    typename WORD::value_type maxima[CONFIG::in_width][CONFIG::n_filt];
+    #pragma HLS ARRAY_PARTITION variable=maxima complete dim=0
+PoolWords:
+    for (unsigned word = 0; word < CONFIG::in_height * CONFIG::in_width / POSITIONS; ++word) {
+        #pragma HLS PIPELINE II=1
+        const unsigned row = word / (CONFIG::in_width / POSITIONS);
+        const unsigned column = (word % (CONFIG::in_width / POSITIONS)) * POSITIONS;
+        WORD incoming = input.read();
+        WORD outgoing;
+        #pragma HLS ARRAY_PARTITION variable=outgoing complete dim=0
+        for (unsigned position = 0; position < POSITIONS; ++position) {
+            #pragma HLS UNROLL
+            for (unsigned f = 0; f < CONFIG::n_filt; ++f) {
+                #pragma HLS UNROLL
+                const typename WORD::value_type value = incoming[position * CONFIG::n_filt + f];
                 if (row % CONFIG::pool_height == 0 || value > maxima[column + position][f])
                     maxima[column + position][f] = value;
                 outgoing[position * CONFIG::n_filt + f] = maxima[column + position][f];
