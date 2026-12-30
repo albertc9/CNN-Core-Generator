@@ -66,7 +66,17 @@ project = convert(
             "TargetII": 90,
         },
         "Verification": {"Mode": "required"},
-        "Vitis": {"Run": False},
+        # Vitis runs separately; these stages are written into build_opt.tcl.
+        "Vitis": {
+            "Run": False,
+            "Stages": {
+                "CSim": True,
+                "CoSim": True,
+                "Validation": True,
+                "Export": True,
+                "VSynth": True,
+            },
+        },
     },
     verification_inputs=core_x,
 )

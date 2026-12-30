@@ -14,9 +14,9 @@ size_t trace_type_size = sizeof(double);
 } // namespace nnet
 
 template <typename scalar_T>
-void pack_aria_input(scalar_T *logical_input, hls::stream<waveform_x8_t> &packed_input) {
+void pack_aria_input(scalar_T *logical_input, hls::stream<waveform_fixed_x8_t> &packed_input) {
     for (unsigned word_index = 0; word_index < 32; word_index++) {
-        waveform_x8_t word;
+        waveform_fixed_x8_t word;
         for (unsigned row = 0; row < 8; row++) {
             for (unsigned channel = 0; channel < 4; channel++) {
                 word[row * 4 + channel] = logical_input[(word_index * 8 + row) * 4 + channel];
@@ -62,20 +62,20 @@ void collect_trace_output(struct trace_data *outputs) {
     }
 }
 
-void cnn_core_float(float *waveform, float *layer12_out) {
-    hls::stream<waveform_x8_t> waveform_ap("waveform");
+void cnn_core_float(float *waveform, float *layer17_out) {
+    hls::stream<waveform_fixed_x8_t> waveform_ap("waveform");
     pack_aria_input(waveform, waveform_ap);
-    hls::stream<result_t> layer12_out_ap("layer12_out");
-    cnn_core(waveform_ap, layer12_out_ap);
-    nnet::convert_data<result_t, float, 1>(layer12_out_ap, layer12_out);
+    hls::stream<result_t> layer17_out_ap("layer17_out");
+    cnn_core(waveform_ap, layer17_out_ap);
+    nnet::convert_data<result_t, float, 1>(layer17_out_ap, layer17_out);
 }
 
-void cnn_core_double(double *waveform, double *layer12_out) {
-    hls::stream<waveform_x8_t> waveform_ap("waveform");
+void cnn_core_double(double *waveform, double *layer17_out) {
+    hls::stream<waveform_fixed_x8_t> waveform_ap("waveform");
     pack_aria_input(waveform, waveform_ap);
-    hls::stream<result_t> layer12_out_ap("layer12_out");
-    cnn_core(waveform_ap, layer12_out_ap);
-    nnet::convert_data<result_t, double, 1>(layer12_out_ap, layer12_out);
+    hls::stream<result_t> layer17_out_ap("layer17_out");
+    cnn_core(waveform_ap, layer17_out_ap);
+    nnet::convert_data<result_t, double, 1>(layer17_out_ap, layer17_out);
 }
 
 } // extern "C"

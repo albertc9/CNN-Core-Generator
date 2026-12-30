@@ -18,33 +18,33 @@
 <PipelineType>dataflow</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>4.289</EstimatedClockPeriod>
+<EstimatedClockPeriod>5.733</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>73</Best-caseLatency>
-<Average-caseLatency>73</Average-caseLatency>
-<Worst-caseLatency>73</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.365 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.365 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.365 us</Worst-caseRealTimeLatency>
-<DataflowPipelineThroughput>66</DataflowPipelineThroughput>
-<Interval-min>66</Interval-min>
-<Interval-max>66</Interval-max>
+<Best-caseLatency>79</Best-caseLatency>
+<Average-caseLatency>79</Average-caseLatency>
+<Worst-caseLatency>79</Worst-caseLatency>
+<Best-caseRealTimeLatency>0.453 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>0.453 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>0.453 us</Worst-caseRealTimeLatency>
+<DataflowPipelineThroughput>69</DataflowPipelineThroughput>
+<Interval-min>69</Interval-min>
+<Interval-max>69</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>firmware/cnn_core.cpp:10</SourceLocation>
+<SourceLocation>firmware/cnn_core.cpp:24</SourceLocation>
 </SummaryOfViolations>
 </PerformanceEstimates>
 
 <AreaEstimates>
 <Resources>
-<BRAM_18K>161</BRAM_18K>
-<DSP>32</DSP>
-<FF>32246</FF>
-<LUT>69632</LUT>
+<BRAM_18K>159</BRAM_18K>
+<DSP>148</DSP>
+<FF>30880</FF>
+<LUT>68551</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
@@ -94,20 +94,20 @@
 <CType>int</CType>
 </RtlPorts>
 <RtlPorts>
-<name>layer12_out_TDATA</name>
-<Object>layer12_out</Object>
+<name>layer17_out_TDATA</name>
+<Object>layer17_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>axis</IOProtocol>
 <IOConfig>register, both mode</IOConfig>
 <Dir>out</Dir>
-<Bits>32</Bits>
+<Bits>16</Bits>
 <Attribute>data</Attribute>
 <CType>int</CType>
 </RtlPorts>
 <RtlPorts>
-<name>layer12_out_TVALID</name>
-<Object>layer12_out</Object>
+<name>layer17_out_TVALID</name>
+<Object>layer17_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>axis</IOProtocol>
@@ -118,8 +118,8 @@
 <CType>int</CType>
 </RtlPorts>
 <RtlPorts>
-<name>layer12_out_TREADY</name>
-<Object>layer12_out</Object>
+<name>layer17_out_TREADY</name>
+<Object>layer17_out</Object>
 <Type>pointer</Type>
 <Scope></Scope>
 <IOProtocol>axis</IOProtocol>

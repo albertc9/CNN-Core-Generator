@@ -16,10 +16,10 @@ size_t trace_type_size = sizeof(double);
 
 void pack_aria_test_input(
     const std::vector<float> &logical_input,
-    hls::stream<waveform_x8_t> &packed_input
+    hls::stream<waveform_fixed_x8_t> &packed_input
 ) {
     for (unsigned word_index = 0; word_index < 32; word_index++) {
-        waveform_x8_t word;
+        waveform_fixed_x8_t word;
         for (unsigned row = 0; row < 8; row++) {
             for (unsigned channel = 0; channel < 4; channel++) {
                 word[row * 4 + channel] = logical_input[(word_index * 8 + row) * 4 + channel];
@@ -49,11 +49,11 @@ int main() {
             std::cerr << "Expected 1024 input values, received " << input.size() << std::endl;
             return 2;
         }
-        hls::stream<waveform_x8_t> waveform("waveform");
-        hls::stream<result_t> layer12_out("layer12_out");
+        hls::stream<waveform_fixed_x8_t> waveform("waveform");
+        hls::stream<result_t> layer17_out("layer17_out");
         pack_aria_test_input(input, waveform);
-        cnn_core(waveform, layer12_out);
-        nnet::print_result<result_t, 1>(layer12_out, results);
+        cnn_core(waveform, layer17_out);
+        nnet::print_result<result_t, 1>(layer17_out, results);
         sample++;
     }
 
@@ -68,11 +68,11 @@ int main() {
                     default_input[index] = static_cast<float>(code) / 32.0f;
                 }
             }
-            hls::stream<waveform_x8_t> waveform("waveform");
-            hls::stream<result_t> layer12_out("layer12_out");
+            hls::stream<waveform_fixed_x8_t> waveform("waveform");
+            hls::stream<result_t> layer17_out("layer17_out");
             pack_aria_test_input(default_input, waveform);
-            cnn_core(waveform, layer12_out);
-            nnet::print_result<result_t, 1>(layer12_out, results);
+            cnn_core(waveform, layer17_out);
+            nnet::print_result<result_t, 1>(layer17_out, results);
         }
     }
     std::cout << "INFO: Saved inference results to file: " << results_path << std::endl;

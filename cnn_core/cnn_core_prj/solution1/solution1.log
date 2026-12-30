@@ -23,19 +23,21 @@ INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
 INFO: [HLS 200-2036] Building debug C Simulation binaries
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 4.95 seconds. CPU system time: 0.35 seconds. Elapsed time: 5.38 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 7.45 seconds. CPU system time: 0.41 seconds. Elapsed time: 7.91 seconds; current allocated memory: 0.000 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 282.887 MB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 282.629 MB.
 INFO: [HLS 200-10] Analyzing design file 'firmware/cnn_core.cpp' ... 
 WARNING: [HLS 207-5566] unexpected pragma argument 'softmax', expects function/operation (firmware/nnet_utils/nnet_activation.h:402:36)
 WARNING: [HLS 207-5536] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:33:9)
 WARNING: [HLS 207-5536] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:107:9)
 WARNING: [HLS 207-5536] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (firmware/nnet_utils/nnet_dense_resource.h:189:9)
-WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:31:153)
-WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:31:157)
-WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:40:103)
-WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:40:121)
-WARNING: [HLS 200-471] Dataflow form checks found 4 issue(s) in file firmware/cnn_core.cpp
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:56:176)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:56:180)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:64:137)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:64:155)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:68:78)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (firmware/cnn_core.cpp:68:83)
+WARNING: [HLS 200-471] Dataflow form checks found 6 issue(s) in file firmware/cnn_core.cpp
 WARNING: [HLS 207-5292] unused parameter 'keep' (firmware/nnet_utils/nnet_helpers.h:285:99)
 WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_function_stubs.h:14:36)
 WARNING: [HLS 207-5292] unused parameter 'buffer' (firmware/nnet_utils/nnet_function_stubs.h:15:36)
@@ -59,347 +61,531 @@ WARNING: [HLS 207-5292] unused parameter 'data' (firmware/nnet_utils/nnet_code_g
 WARNING: [HLS 207-5292] unused parameter 'res' (firmware/nnet_utils/nnet_code_gen.h:17:38)
 WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_code_gen.h:18:60)
 WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_code_gen.h:19:58)
-WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_aria.h:707:38)
-WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_aria.h:710:36)
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 7.07 seconds. CPU system time: 0.44 seconds. Elapsed time: 7.64 seconds; current allocated memory: 293.961 MB.
+WARNING: [HLS 207-5292] unused parameter 'weights' (firmware/nnet_utils/nnet_aria.h:788:38)
+WARNING: [HLS 207-5292] unused parameter 'biases' (firmware/nnet_utils/nnet_aria.h:791:36)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 10.49 seconds. CPU system time: 0.59 seconds. Elapsed time: 11.11 seconds; current allocated memory: 296.086 MB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-WARNING: [HLS 200-1995] There were 198,512 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 44,071 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 28,106 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 27,098 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,571 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 28,937 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 23,299 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 23,307 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,799 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 26,110 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,746 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,746 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,710 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 25,494 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 26,223 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 200-1995] There were 26,601 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
-INFO: [HLS 214-131] Inlining function 'void nnet::phara_affine_graph<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::phara_pool_aligned_hybrid_compute<16u, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3>(nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type (*) [config3::in_width], unsigned int, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:728:9)
-INFO: [HLS 214-131] Inlining function 'void nnet::phara_pool_aligned_hybrid_compute<16u, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3>(nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type (*) [config3::in_width], unsigned int, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>&, config3::weight_t*, config3::bias_t*)' into 'void nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:908:9)
-INFO: [HLS 214-131] Inlining function 'void ravel_matrix_conv2d_1::apply<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, config7_mult>(ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>*, config7_mult::accum_t*)' into 'void ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1510:17)
-INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<6, 1, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<6, 1, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, 0>&, ap_uint<288> const*, config12::bias_t*)' (firmware/nnet_utils/nnet_aria.h:965:45)
-INFO: [HLS 214-291] Loop 'DenseProducts' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:957:9)
-INFO: [HLS 214-291] Loop 'DenseAccumulate' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:971:9)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_27_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_types.h:27:26)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_97_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_windows.h:97:19)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_99_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_windows.h:99:19)
+WARNING: [HLS 200-1995] There were 116,787 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 66,087 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 39,943 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 38,351 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 35,393 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 43,187 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 30,925 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 30,939 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 35,060 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 36,181 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 33,990 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 33,940 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 33,920 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 33,187 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 32,514 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 33,376 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/work1/Works/cnn-core-v5-20261230-472d911/cnn_core/cnn_core_prj/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-415] Performing recursive inline in function 'nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>' (firmware/nnet_utils/nnet_dense_stream.h:85:9)
+WARNING: [HLS 214-273] In function 'void nnet::dense_latency_wrapper<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, config17::weight_t*, config17::bias_t*)', Pragma conflict happens on 'INLINE' and 'PIPELINE' pragmas: same function (firmware/nnet_utils/nnet_dense_stream.h:15:0)
+INFO: [HLS 214-131] Inlining function 'void nnet::phara_affine_graph<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0> >(ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>*)' into 'void nnet::phara_pool_aligned_hybrid_compute<16u, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3>(nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type (*) [config3::in_width], unsigned int, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:809:9)
+INFO: [HLS 214-131] Inlining function 'void nnet::phara_pool_aligned_hybrid_compute<16u, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3>(nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type (*) [config3::in_width], unsigned int, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>&, config3::weight_t*, config3::bias_t*)' into 'void nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:1074:13)
+INFO: [HLS 214-131] Inlining function 'void ravel_matrix_conv2d_1::apply<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, config7_mult>(ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>*, config7_mult::accum_t*)' into 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1048:2)
+INFO: [HLS 214-131] Inlining function 'ravel::convolution_output<config7, ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0> >::finish(ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>)' into 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1051:41)
+INFO: [HLS 214-131] Inlining function 'void ravel_matrix_conv2d_2::apply<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, config19_mult>(ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>*, config19_mult::accum_t*)' into 'void ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>(hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:963:17)
+INFO: [HLS 214-131] Inlining function 'ravel::convolution_output<config19, ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0> >::finish(ap_fixed<16, 4, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>(hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:966:38)
+INFO: [HLS 214-131] Inlining function 'ap_uint<(4u) * (8u)> ravel::dense_packed_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>(ap_uint<3> const*, ap_uint<(4u) * (3u)> const*, ap_uint<(4u) * (8u)>)' into 'ap_uint<(4u) * (8u)> ravel::dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>(ap_uint<3> const*, ap_uint<(4u) * (3u)> const*, ap_uint<(4u) * (8u)>)' (firmware/nnet_utils/ravel_dense.h:48:9)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::operator[](unsigned long) (.5)' into 'void nnet::data_prepare<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, config17>(hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type*) (.4)' (firmware/nnet_utils/nnet_dense_stream.h:47:17)
+INFO: [HLS 214-131] Inlining function 'nnet::product::mult<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<8, 2, (ap_q_mode)5, (ap_o_mode)3, 0> >::product(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<8, 2, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'void nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, config17::weight_t*, config17::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:42:27)
+INFO: [HLS 214-131] Inlining function 'nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>::operator[](unsigned long) (.3)' into 'void nnet::res_write<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>(nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>::value_type*, hls::stream<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, 0>&) (.1)' (firmware/nnet_utils/nnet_dense_stream.h:75:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::data_prepare<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, config17>(hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::value_type*) (.4)' into 'void nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>(hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, 0>&, config17::weight_t*, config17::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:93:2)
+INFO: [HLS 214-131] Inlining function 'void nnet::res_write<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>(nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>::value_type*, hls::stream<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, 0>&) (.1)' into 'void nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>(hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, 0>&, config17::weight_t*, config17::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:100:5)
+INFO: [HLS 214-291] Loop 'Result' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:64:5)
+INFO: [HLS 214-291] Loop 'Accum1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:54:5)
+INFO: [HLS 214-291] Loop 'Accum2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:56:9)
+INFO: [HLS 214-291] Loop 'ResetAccum' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:48:5)
+INFO: [HLS 214-291] Loop 'Product1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:37:5)
+INFO: [HLS 214-291] Loop 'Product2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_dense_latency.h:40:9)
 INFO: [HLS 214-291] Loop 'ReLUPackLoop' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_activation_stream.h:49:9)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_1490_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1490:32)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_1492_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1492:21)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_1494_3' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1494:21)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_1505_4' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1505:32)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_1511_5' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1511:36)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_892_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:892:31)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_897_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:897:35)
-INFO: [HLS 214-291] Loop 'ComputeAffinePooledWidth' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:715:5)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_723_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:723:20)
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_731_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:731:27)
-INFO: [HLS 214-186] Unrolling loop 'DenseProducts' (firmware/nnet_utils/nnet_aria.h:957:9) in function 'nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>' completely with a factor of 48 (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-186] Unrolling loop 'DenseAccumulate' (firmware/nnet_utils/nnet_aria.h:971:9) in function 'nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>' completely with a factor of 48 (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_27_1' (firmware/nnet_utils/nnet_types.h:27:26) in function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=' completely with a factor of 48 (firmware/nnet_utils/nnet_types.h:21:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_97_1' (firmware/nnet_utils/ravel_windows.h:97:19) in function 'ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>' completely with a factor of 4 (firmware/nnet_utils/ravel_windows.h:84:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_99_2' (firmware/nnet_utils/ravel_windows.h:99:19) in function 'ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>' completely with a factor of 12 (firmware/nnet_utils/ravel_windows.h:84:0)
-INFO: [HLS 214-186] Unrolling loop 'ReLUPackLoop' (firmware/nnet_utils/nnet_activation_stream.h:49:9) in function 'nnet::relu<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, relu_config8>' completely with a factor of 48 (firmware/nnet_utils/nnet_activation_stream.h:39:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1490_1' (firmware/nnet_utils/ravel_affine.h:1490:32) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 4 (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1492_2' (firmware/nnet_utils/ravel_affine.h:1492:21) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 5 (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1494_3' (firmware/nnet_utils/ravel_affine.h:1494:21) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1505_4' (firmware/nnet_utils/ravel_affine.h:1505:32) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1511_5' (firmware/nnet_utils/ravel_affine.h:1511:36) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_892_1' (firmware/nnet_utils/nnet_aria.h:892:31) in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 8 (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_897_2' (firmware/nnet_utils/nnet_aria.h:897:35) in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 4 (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-186] Unrolling loop 'ComputeAffinePooledWidth' (firmware/nnet_utils/nnet_aria.h:715:5) in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 4 (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_731_2' (firmware/nnet_utils/nnet_aria.h:731:27) in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 12 (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_723_1' (firmware/nnet_utils/nnet_aria.h:723:20) in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 8 (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) (.4)' into 'void nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::operator[](unsigned long)' into 'void nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:848:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) (.4)' into 'void ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, config7_mult>(config7_mult::accum_t)' into 'void ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>::operator[](unsigned long)' into 'void ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1470:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>::operator[](unsigned long)' into 'void nnet::relu<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, relu_config8>(hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/nnet_activation_stream.h:39:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>::operator[](unsigned long)' into 'void nnet::relu<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, relu_config8>(hls::stream<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&)' (firmware/nnet_utils/nnet_activation_stream.h:39:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>::operator[](unsigned long)' into 'void ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>(hls::stream<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_windows.h:84:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) (.4)' into 'void ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>(hls::stream<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_windows.h:84:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) const' into 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=(nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u> const&)' (firmware/nnet_utils/nnet_types.h:21:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long)' into 'void nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, 0>&, ap_uint<288> const*, config12::bias_t*)' (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=(nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u> const&)' into 'void nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, 0>&, ap_uint<288> const*, config12::bias_t*)' (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, config12>(config12::accum_t)' into 'void nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, 0>&, ap_uint<288> const*, config12::bias_t*)' (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>::operator[](unsigned long)' into 'void nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, 0>&, ap_uint<288> const*, config12::bias_t*)' (firmware/nnet_utils/nnet_aria.h:925:0)
-INFO: [HLS 214-248] Applying array_partition to 'b12': Complete partitioning on dimension 1. (firmware/weights/b12.h:12:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZN5ravel11shared_convIN4nnet5arrayI8ap_fixedILi10ELi5EL9ap_q_mode0EL9ap_o_mode2ELi0EELj48EEENS2_IS3_ILi19ELi9ELS4_5ELS5_3ELi0EELj48EEE7config7Lj4E21ravel_matrix_conv2d_1Lj2EEEvRN3hls6streamIT_Li0EEERNSD_IT0_Li0EEEE7history': Complete partitioning on dimension 1. Complete partitioning on dimension 2. Complete partitioning on dimension 3. (firmware/nnet_utils/ravel_affine.h:1477:0)
-INFO: [HLS 214-248] Applying array_partition to 'row_buffer': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/nnet_aria.h:873:33)
-INFO: [HLS 214-248] Applying array_partition to 'window': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_affine.h:1478:12)
-INFO: [HLS 214-248] Applying array_partition to 'outgoing': Complete partitioning on dimension 1. (firmware/nnet_utils/ravel_affine.h:1479:9)
-INFO: [HLS 214-248] Applying array_partition to 'maxima': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_windows.h:87:30)
-INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer9_out' with compact=bit mode in 480-bits (firmware/cnn_core.cpp:29:43)
-INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer5_out_x4' with compact=bit mode in 480-bits (firmware/cnn_core.cpp:23:34)
-INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer8_out' with compact=bit mode in 864-bits (firmware/cnn_core.cpp:27:37)
-INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer7_out' with compact=bit mode in 912-bits (firmware/cnn_core.cpp:25:39)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 25 seconds. CPU system time: 0.43 seconds. Elapsed time: 26.8 seconds; current allocated memory: 295.461 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 295.461 MB.
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_97_3' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:97:19)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_103_4' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:103:27)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_107_5' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:107:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_113_6' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:113:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_117_7' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:117:39)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_126_8' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:126:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_129_9' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:129:35)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_20_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:20:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_23_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_dense.h:23:26)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_27_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_types.h:27:26)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_136_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_windows.h:136:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_138_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_windows.h:138:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_943_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:943:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_945_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:945:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_947_3' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:947:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_958_4' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:958:31)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_964_5' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:964:35)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1019_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1019:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1021_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1021:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1023_3' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1023:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1026_4' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1026:40)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1040_5' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1040:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1044_6' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1044:28)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1049_7' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1049:32)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1052_8' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1052:36)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1060_9' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1060:28)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1062_10' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1062:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1064_11' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/ravel_affine.h:1064:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1057_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:1057:32)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_1062_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:1062:36)
+INFO: [HLS 214-291] Loop 'ComputeAffinePooledWidth' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:796:5)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_804_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:804:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_812_2' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:812:27)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_22_1' is marked as complete unroll implied by the pipeline pragma (firmware/nnet_utils/nnet_aria.h:22:19)
+INFO: [HLS 214-186] Unrolling loop 'ResPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:73:9) in function 'nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>' completely with a factor of 1 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'DataPackSingle' (firmware/nnet_utils/nnet_dense_stream.h:45:9) in function 'nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>' completely with a factor of 32 (firmware/nnet_utils/nnet_dense_stream.h:84:0)
+INFO: [HLS 214-186] Unrolling loop 'Result' (firmware/nnet_utils/nnet_dense_latency.h:64:5) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 1 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum1' (firmware/nnet_utils/nnet_dense_latency.h:54:5) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 32 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Accum2' (firmware/nnet_utils/nnet_dense_latency.h:56:9) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 1 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ResetAccum' (firmware/nnet_utils/nnet_dense_latency.h:48:5) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 1 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product1' (firmware/nnet_utils/nnet_dense_latency.h:37:5) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 32 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'Product2' (firmware/nnet_utils/nnet_dense_latency.h:40:9) in function 'nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' completely with a factor of 1 (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+INFO: [HLS 214-186] Unrolling loop 'ReLUPackLoop' (firmware/nnet_utils/nnet_activation_stream.h:49:9) in function 'nnet::relu<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, relu_config15>' completely with a factor of 32 (firmware/nnet_utils/nnet_activation_stream.h:39:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_145_10' (firmware/nnet_utils/ravel_dense.h:145:24) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 32 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_97_3' (firmware/nnet_utils/ravel_dense.h:97:19) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 64 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_103_4' (firmware/nnet_utils/ravel_dense.h:103:27) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 2 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_126_8' (firmware/nnet_utils/ravel_dense.h:126:31) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 4 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_129_9' (firmware/nnet_utils/ravel_dense.h:129:35) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 32 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_107_5' (firmware/nnet_utils/ravel_dense.h:107:20) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 32 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_113_6' (firmware/nnet_utils/ravel_dense.h:113:20) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 2 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_117_7' (firmware/nnet_utils/ravel_dense.h:117:39) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 4 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_83_2' (firmware/nnet_utils/ravel_dense.h:83:19) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' completely with a factor of 32 (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_20_1' (firmware/nnet_utils/ravel_dense.h:20:22) in function 'ravel::dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_dense.h:43:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_23_2' (firmware/nnet_utils/ravel_dense.h:23:26) in function 'ravel::dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>' completely with a factor of 4 (firmware/nnet_utils/ravel_dense.h:43:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_27_1' (firmware/nnet_utils/nnet_types.h:27:26) in function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator=' completely with a factor of 64 (firmware/nnet_utils/nnet_types.h:21:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_136_1' (firmware/nnet_utils/ravel_windows.h:136:20) in function 'ravel::finished_pool<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config11, 4u>' completely with a factor of 4 (firmware/nnet_utils/ravel_windows.h:123:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_138_2' (firmware/nnet_utils/ravel_windows.h:138:20) in function 'ravel::finished_pool<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config11, 4u>' completely with a factor of 16 (firmware/nnet_utils/ravel_windows.h:123:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_943_1' (firmware/nnet_utils/ravel_affine.h:943:31) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' completely with a factor of 4 (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_945_2' (firmware/nnet_utils/ravel_affine.h:945:20) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' completely with a factor of 1 (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_947_3' (firmware/nnet_utils/ravel_affine.h:947:20) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_958_4' (firmware/nnet_utils/ravel_affine.h:958:31) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_964_5' (firmware/nnet_utils/ravel_affine.h:964:35) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' completely with a factor of 16 (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1019_1' (firmware/nnet_utils/ravel_affine.h:1019:21) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1021_2' (firmware/nnet_utils/ravel_affine.h:1021:21) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 7 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1023_3' (firmware/nnet_utils/ravel_affine.h:1023:21) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1026_4' (firmware/nnet_utils/ravel_affine.h:1026:40) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1040_5' (firmware/nnet_utils/ravel_affine.h:1040:21) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 48 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1044_6' (firmware/nnet_utils/ravel_affine.h:1044:28) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1049_7' (firmware/nnet_utils/ravel_affine.h:1049:32) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1052_8' (firmware/nnet_utils/ravel_affine.h:1052:36) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 2 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1060_9' (firmware/nnet_utils/ravel_affine.h:1060:28) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 4 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1062_10' (firmware/nnet_utils/ravel_affine.h:1062:22) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 12 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1064_11' (firmware/nnet_utils/ravel_affine.h:1064:22) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' completely with a factor of 6 (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_27_1' (firmware/nnet_utils/nnet_types.h:27:26) in function 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=' completely with a factor of 48 (firmware/nnet_utils/nnet_types.h:21:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1057_1' (firmware/nnet_utils/nnet_aria.h:1057:32) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 8 (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_1062_2' (firmware/nnet_utils/nnet_aria.h:1062:36) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 4 (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-186] Unrolling loop 'ComputeAffinePooledWidth' (firmware/nnet_utils/nnet_aria.h:796:5) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 4 (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_812_2' (firmware/nnet_utils/nnet_aria.h:812:27) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 12 (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_804_1' (firmware/nnet_utils/nnet_aria.h:804:20) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' completely with a factor of 9 (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_22_1' (firmware/nnet_utils/nnet_aria.h:22:19) in function 'nnet::convert_input<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 32u>' completely with a factor of 32 (firmware/nnet_utils/nnet_aria.h:14:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>::operator[](unsigned long) const' into 'void nnet::convert_input<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 32u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&)' (firmware/nnet_utils/nnet_aria.h:14:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::operator[](unsigned long)' into 'void nnet::convert_input<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 32u>(hls::stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&)' (firmware/nnet_utils/nnet_aria.h:14:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::operator[](unsigned long)' into 'void nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) (.26)' into 'void nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>(hls::stream<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, config3::weight_t*, config3::bias_t*)' (firmware/nnet_utils/nnet_aria.h:1011:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long) const' into 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=(nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u> const&)' (firmware/nnet_utils/nnet_types.h:21:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long)' into 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long)' into 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator=(nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u> const&)' into 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:988:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>::operator[](unsigned long)' into 'void ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>(hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<16, 4, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<16, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, config19_mult>(config19_mult::accum_t)' into 'void ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>(hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator[](unsigned long) (.38)' into 'void ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>(hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:923:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator[](unsigned long) (.38)' into 'void ravel::finished_pool<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config11, 4u>(hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&, hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&)' (firmware/nnet_utils/ravel_windows.h:123:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator[](unsigned long) const' into 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator=(nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u> const&)' (firmware/nnet_utils/nnet_types.h:21:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator[](unsigned long)' into 'void ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>(hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&, hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, ap_uint<(w14_ravel_matrix_form::mac_lanes) * (w14_ravel_matrix_form::weight_bits)> const (*) [w14_ravel_matrix_form::steps], config14::bias_t*)' (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>::operator=(nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u> const&)' into 'void ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>(hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&, hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, ap_uint<(w14_ravel_matrix_form::mac_lanes) * (w14_ravel_matrix_form::weight_bits)> const (*) [w14_ravel_matrix_form::steps], config14::bias_t*)' (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0> >::type nnet::cast<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, config14>(config14::accum_t)' into 'void ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>(hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&, hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, ap_uint<(w14_ravel_matrix_form::mac_lanes) * (w14_ravel_matrix_form::weight_bits)> const (*) [w14_ravel_matrix_form::steps], config14::bias_t*)' (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>::operator[](unsigned long)' into 'void ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>(hls::stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, 0>&, hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, ap_uint<(w14_ravel_matrix_form::mac_lanes) * (w14_ravel_matrix_form::weight_bits)> const (*) [w14_ravel_matrix_form::steps], config14::bias_t*)' (firmware/nnet_utils/ravel_dense.h:56:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>::operator[](unsigned long)' into 'void nnet::relu<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, relu_config15>(hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&)' (firmware/nnet_utils/nnet_activation_stream.h:39:0)
+INFO: [HLS 214-178] Inlining function 'nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>::operator[](unsigned long)' into 'void nnet::relu<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, relu_config15>(hls::stream<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, 0>&, hls::stream<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 0>&)' (firmware/nnet_utils/nnet_activation_stream.h:39:0)
+INFO: [HLS 214-178] Inlining function 'std::enable_if<!(std::is_same<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0> >::type nnet::cast<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(config17::accum_t)' into 'void nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, config17::weight_t*, config17::bias_t*)' (firmware/nnet_utils/nnet_dense_latency.h:15:0)
+WARNING: [HLS 214-250] Ignore array partition/reshape applied to 'incoming' in struct. Please apply disaggregate or aggregate pragma. (firmware/nnet_utils/ravel_affine.h:1013:12)
+WARNING: [HLS 214-253] Ignored unsupported array_partition pragma on variable 'incoming'. This can happen when applying a pragma on a function argument with mismatched array size w.r.t. its call site, or when providing a dim too deep on an array of insufficient dimension. (firmware/nnet_utils/ravel_affine.h:1014:9)
+INFO: [HLS 214-248] Applying array_partition to 'b14': Complete partitioning on dimension 1. (firmware/weights/b14.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to 'b17': Complete partitioning on dimension 1. (firmware/weights/b17.h:12:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZN5ravel16interleaved_convIN4nnet5arrayI8ap_fixedILi9ELi3EL9ap_q_mode0EL9ap_o_mode2ELi0EELj48EEENS2_IS3_ILi8ELi1ELS4_0ELS5_2ELi0EELj48EEE7config7Lj4E21ravel_matrix_conv2d_1Lj2EEEvRN3hls6streamIT_Li0EEERNSD_IT0_Li0EEEE7history': Complete partitioning on dimension 1. Complete partitioning on dimension 2. Complete partitioning on dimension 3. (firmware/nnet_utils/ravel_affine.h:999:0)
+INFO: [HLS 214-248] Applying array_partition to 'row_buffer': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/nnet_aria.h:1037:33)
+INFO: [HLS 214-248] Applying array_partition to 'finished': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_affine.h:1000:30)
+INFO: [HLS 214-248] Applying array_partition to 'window': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_affine.h:1017:16)
+INFO: [HLS 214-248] Applying array_partition to 'outgoing': Complete partitioning on dimension 1. (firmware/nnet_utils/ravel_affine.h:1038:13)
+INFO: [HLS 214-248] Applying array_partition to 'window': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_affine.h:931:12)
+INFO: [HLS 214-248] Applying array_partition to 'outgoing': Complete partitioning on dimension 1. (firmware/nnet_utils/ravel_affine.h:932:9)
+INFO: [HLS 214-248] Applying array_partition to 'maxima': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (firmware/nnet_utils/ravel_windows.h:126:31)
+INFO: [HLS 214-248] Applying array_partition to 'accumulators': Complete partitioning on dimension 1. (firmware/nnet_utils/ravel_dense.h:80:18)
+INFO: [HLS 214-248] Applying array_partition to 'values': Complete partitioning on dimension 1. (firmware/nnet_utils/ravel_dense.h:95:14)
+INFO: [HLS 214-248] Applying array_partition to 'sums': Complete partitioning on dimension 1.
+INFO: [HLS 214-248] Applying array_partition to 'block_values': Complete partitioning on dimension 1.
+INFO: [HLS 214-248] Applying array_partition to 'block_weights': Complete partitioning on dimension 1.
+INFO: [HLS 214-248] Applying array_partition to 'data': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_dense_stream.h:87:30)
+INFO: [HLS 214-248] Applying array_partition to 'res': Complete partitioning on dimension 1. (firmware/nnet_utils/nnet_dense_stream.h:90:29)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer15_out' with compact=bit mode in 352-bits (firmware/cnn_core.cpp:53:29)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer14_out' with compact=bit mode in 480-bits (firmware/cnn_core.cpp:51:25)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer11_out' with compact=bit mode in 256-bits (firmware/cnn_core.cpp:49:43)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer9_out' with compact=bit mode in 256-bits (firmware/cnn_core.cpp:47:43)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer7_out' with compact=bit mode in 384-bits (firmware/cnn_core.cpp:45:39)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'layer5_out_x4' with compact=bit mode in 432-bits (firmware/cnn_core.cpp:43:34)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'waveform_quantized' with compact=bit mode in 320-bits (firmware/cnn_core.cpp:41:29)
+INFO: [HLS 214-364] Automatically inlining function 'std::enable_if<!(std::is_same<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_uint<1> >::value), ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0> >::type nnet::cast<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, config7_mult>(config7_mult::accum_t)' to improve effectiveness of pipeline pragma in function 'void ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>(hls::stream<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&, hls::stream<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, 0>&)' (firmware/nnet_utils/ravel_affine.h:1051:57)
+INFO: [HLS 214-364] Automatically inlining function 'void nnet::dense_latency<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, config17::weight_t*, config17::bias_t*)' to improve effectiveness of pipeline pragma in function 'void nnet::dense_latency_wrapper<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>(ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>*, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>*, config17::weight_t*, config17::bias_t*)' (firmware/nnet_utils/nnet_dense_stream.h:17:2)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'w14_ravel_matrix' due to pipeline pragma (firmware/nnet_utils/ravel_dense.h:93:9)
+INFO: [HLS 214-248] Applying array_partition to '_ZL16w14_ravel_matrix': Complete partitioning on dimension 1. (firmware/weights/w14_ravel_matrix.h:6:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 15.61 seconds. CPU system time: 0.58 seconds. Elapsed time: 18.85 seconds; current allocated memory: 304.195 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 304.195 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.41 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.43 seconds; current allocated memory: 314.508 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.88 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.9 seconds; current allocated memory: 327.105 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 3.08 seconds. CPU system time: 0 seconds. Elapsed time: 3.09 seconds; current allocated memory: 325.184 MB.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.0' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.5279' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.8283' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.11287' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.14291' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.17295' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.20299' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.23303' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.26307' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.29311' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.32315' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.35319' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.38323' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.41327' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.44331' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.47335' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.50339' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.53343' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.56347' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.59351' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.62355' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.65359' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.68363' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.71367' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.74371' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.77375' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.80379' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.83383' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.86387' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.89391' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.92395' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.95399' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.98403' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.101407' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.104411' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.107415' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.110419' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.113423' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.116427' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.119431' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.122435' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.125439' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.128443' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.131447' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.134451' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.137455' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.140459' automatically.
-INFO: [XFORM 203-102] Partitioning array 'out_data.sroa.143463' automatically.
-INFO: [XFORM 203-712] Applying dataflow to function 'cnn_core' (firmware/cnn_core.cpp:8), detected/extracted 5 process function(s): 
-	 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>'
-	 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>'
-	 'nnet::relu<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, relu_config8>'
-	 'ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>'
-	 'nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>'.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/ravel_affine.h:1518:33) to (firmware/nnet_utils/ravel_affine.h:1485:5) in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/ravel_windows.h:91:9) to (firmware/nnet_utils/ravel_windows.h:108:13) in function 'ravel::scheduled_pool<nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config9, 4u>'... converting 97 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/nnet_activation_stream.h:42:9) to (firmware/nnet_utils/nnet_activation_stream.h:41:5) in function 'nnet::relu<nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, relu_config8>'... converting 97 basic blocks.
-INFO: [XFORM 203-11] Balancing expressions in function 'ravel::shared_conv<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<19, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' (firmware/nnet_utils/ravel_affine.h:9:9)...370 expression(s) balanced.
-INFO: [XFORM 203-11] Balancing expressions in function 'nnet::phara_pool_aligned_hybrid_p8_cl<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<17, 6, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<16, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' (firmware/nnet_utils/nnet_aria.h:378:17)...68 expression(s) balanced.
-INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_wide_stream<nnet::array<ap_fixed<10, 5, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<21, 11, (ap_q_mode)5, (ap_o_mode)3, 0>, 1u>, config12>' (firmware/nnet_utils/nnet_aria.h:73:5)...48 expression(s) balanced.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 5.26 seconds. CPU system time: 0.02 seconds. Elapsed time: 5.29 seconds; current allocated memory: 383.863 MB.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.13 seconds; current allocated memory: 488.496 MB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 3.29 seconds. CPU system time: 0 seconds. Elapsed time: 3.3 seconds; current allocated memory: 339.172 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'cnn_core' (firmware/cnn_core.cpp:22), detected/extracted 8 process function(s): 
+	 'nnet::convert_input<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 32u>'
+	 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>'
+	 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>'
+	 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>'
+	 'ravel::finished_pool<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config11, 4u>'
+	 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>'
+	 'nnet::relu<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, relu_config15>'
+	 'nnet::dense<nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, 1u>, config17>'.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/ravel_affine.h:519:20) to (firmware/nnet_utils/ravel_affine.h:969:16) in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>'... converting 65 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/ravel_affine.h:1006:9) to (firmware/nnet_utils/ravel_affine.h:1071:13) in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>'... converting 101 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/ravel_dense.h:99:15) to (firmware/nnet_utils/ravel_dense.h:92:5) in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock to (firmware/nnet_utils/nnet_activation_stream.h:59:1) in function 'nnet::relu<nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, relu_config15>'... converting 193 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/nnet_aria.h:806:20) to (firmware/nnet_utils/nnet_aria.h:1080:9) in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>'... converting 97 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/nnet_dense_latency.h:33:9) to (firmware/nnet_utils/nnet_dense_stream.h:18:1) in function 'nnet::dense_latency_wrapper<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (firmware/nnet_utils/nnet_aria.h:18:9) to (firmware/nnet_utils/nnet_aria.h:17:5) in function 'nnet::convert_input<nnet::array<ap_fixed<10, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, 32u>'... converting 65 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'ravel::shared_conv<nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, config19, 4u, ravel_matrix_conv2d_2, 2u>' (firmware/nnet_utils/ravel_affine.h:519:9)...14 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'ravel::interleaved_conv<nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, nnet::array<ap_fixed<8, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config7, 4u, ravel_matrix_conv2d_1, 2u>' (firmware/nnet_utils/ravel_affine.h:10:5)...6 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'ravel::dense_matrix_short_stream<nnet::array<ap_fixed<4, 1, (ap_q_mode)0, (ap_o_mode)2, 0>, 64u>, nnet::array<ap_fixed<15, 9, (ap_q_mode)5, (ap_o_mode)3, 0>, 32u>, config14, w14_ravel_matrix_form>' (firmware/nnet_utils/ravel_dense.h:80:29)...224 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::phara_pool_aligned_hybrid_p8_scheduled_cl<nnet::array<ap_fixed<10, 4, (ap_q_mode)0, (ap_o_mode)2, 0>, 32u>, nnet::array<ap_fixed<18, 5, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_ufixed<17, 4, (ap_q_mode)5, (ap_o_mode)3, 0>, 48u>, nnet::array<ap_fixed<9, 3, (ap_q_mode)0, (ap_o_mode)2, 0>, 48u>, config3, config5>' (firmware/nnet_utils/nnet_aria.h:400:5)...24 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'nnet::dense_latency_wrapper<ap_fixed<11, 6, (ap_q_mode)0, (ap_o_mode)2, 0>, ap_fixed<12, 8, (ap_q_mode)0, (ap_o_mode)0, 0>, config17>' (firmware/nnet_utils/nnet_dense_stream.h:18:1)...34 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 10.25 seconds. CPU system time: 0.02 seconds. Elapsed time: 10.28 seconds; current allocated memory: 403.633 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 2.91 seconds. CPU system time: 0.04 seconds. Elapsed time: 2.95 seconds; current allocated memory: 578.074 MB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'cnn_core' ...
-WARNING: [SYN 201-103] Legalizing function name 'phara_pool_aligned_hybrid_p8_cl<array,array,array,array,config3,config5>' to 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s'.
-WARNING: [SYN 201-103] Legalizing function name 'shared_conv<array,array<ap_fixed,48u>,config7,4u,ravel_matrix_conv2d_1,2u>' to 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s'.
-WARNING: [SYN 201-103] Legalizing function name 'relu<array<ap_fixed,48u>,array<ap_ufixed<18,8,5,3,0>,48u>,relu_config8>' to 'relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s'.
-WARNING: [SYN 201-103] Legalizing function name 'scheduled_pool<array,array<ap_fixed<10,5,0,2,0>,48u>,config9,4u>' to 'scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s'.
-WARNING: [SYN 201-103] Legalizing function name 'dense_wide_stream<array,array<ap_fixed,1u>,config12>_Pipeline_DenseValues' to 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues'.
-WARNING: [SYN 201-103] Legalizing function name 'dense_wide_stream<array,array<ap_fixed<21,11,5,3,0>,1u>,config12>' to 'dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s'.
+WARNING: [SYN 201-103] Legalizing function name 'convert_input<array<ap_fixed,32u>,array<ap_fixed<10,4,0,2,0>,32u>,32u>' to 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s'.
+WARNING: [SYN 201-103] Legalizing function name 'interleaved_conv<array,array,config7,4u,ravel_matrix_conv2d_1,2u>' to 'interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s'.
+WARNING: [SYN 201-103] Legalizing function name 'shared_conv<array,array,config19,4u,ravel_matrix_conv2d_2,2u>' to 'shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s'.
+WARNING: [SYN 201-103] Legalizing function name 'finished_pool<array<ap_fixed<4, 1, 0, 2, 0>, 64u>, config11, 4u>' to 'finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>' to 'dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_matrix_short_stream<array,array,config14,w14_ravel_matrix_form>' to 'dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s'.
+WARNING: [SYN 201-103] Legalizing function name 'relu<array<ap_fixed,32u>,array<ap_fixed<11,6,0,2,0>,32u>,relu_config15>' to 'relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense_latency_wrapper<ap_fixed,ap_fixed<12,8,0,0,0>,config17>' to 'dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s'.
+WARNING: [SYN 201-103] Legalizing function name 'dense<array<ap_fixed,32u>,array<ap_fixed<12,8,0,0,0>,1u>,config17>' to 'dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s'.
+WARNING: [HLS 200-1518] Conflicting pipeline specifications/pragma, please verify pipeline pragma in 'dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>', as well as pragma(s) in its caller(s).
+WARNING: [HLS 200-1519] Pipeline spec in upper hierarchy is prioritized; pipeline style 'Stalling Pipeline' replaced with 'Free-Running Pipeline'.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s' 
+INFO: [HLS 200-42] -- Implementing module 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'ProduceP8Words'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'ProduceP8Words'
-WARNING: [HLS 200-871] Estimated clock period (4.289 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
-WARNING: [HLS 200-1016] The critical path in module 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s' consists of the following:
-	'load' operation 6 bit ('pool', firmware/nnet_utils/nnet_aria.h:878) on local variable 'pool', firmware/nnet_utils/nnet_aria.h:878 [75]  (0.000 ns)
-	'add' operation 10 bit ('required_last_row', firmware/nnet_utils/nnet_aria.h:880) [91]  (1.006 ns)
-	'add' operation 30 bit ('required_words', firmware/nnet_utils/nnet_aria.h:889) [95]  (0.985 ns)
-	'icmp' operation 1 bit ('icmp_ln890', firmware/nnet_utils/nnet_aria.h:890) [97]  (1.016 ns)
-	axis read operation ('waveform_read', firmware/nnet_utils/nnet_aria.h:891) on port 'waveform' (firmware/nnet_utils/nnet_aria.h:891) [164]  (1.000 ns)
+INFO: [SCHED 204-61] Pipelining loop 'ConvertInput'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'ConvertInput'
+WARNING: [HLS 200-871] Estimated clock period (3.661 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+WARNING: [HLS 200-1016] The critical path in module 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s' consists of the following:
+	'store' operation 0 bit ('word_write_ln17', firmware/nnet_utils/nnet_aria.h:17) of constant 0 on local variable 'word', firmware/nnet_utils/nnet_aria.h:17 [6]  (0.427 ns)
+	'load' operation 6 bit ('word', firmware/nnet_utils/nnet_aria.h:17) on local variable 'word', firmware/nnet_utils/nnet_aria.h:17 [9]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln17', firmware/nnet_utils/nnet_aria.h:17) [10]  (0.781 ns)
+	axis read operation ('waveform_read', firmware/nnet_utils/nnet_aria.h:19) on port 'waveform' (firmware/nnet_utils/nnet_aria.h:19) [17]  (1.000 ns)
+	'or' operation 10 bit ('or_ln24', firmware/nnet_utils/nnet_aria.h:24) [25]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln24_1', firmware/nnet_utils/nnet_aria.h:24) [26]  (0.787 ns)
+	'and' operation 1 bit ('and_ln24', firmware/nnet_utils/nnet_aria.h:24) [28]  (0.282 ns)
+	'select' operation 10 bit ('select_ln24', firmware/nnet_utils/nnet_aria.h:24) [35]  (0.000 ns)
+	'select' operation 10 bit ('select_ln24_1', firmware/nnet_utils/nnet_aria.h:24) [37]  (0.384 ns)
+
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.77 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.8 seconds; current allocated memory: 585.551 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 586.781 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'phara_pool_aligned_hybrid_p8_scheduled_cl' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'ScheduleP8Words'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'ScheduleP8Words'
+WARNING: [HLS 200-871] Estimated clock period (5.733 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
+WARNING: [HLS 200-1016] The critical path in module 'phara_pool_aligned_hybrid_p8_scheduled_cl' consists of the following:
+	'load' operation 32 bit ('pool', firmware/nnet_utils/nnet_aria.h:1046) on local variable 'pool', firmware/nnet_utils/nnet_aria.h:1040 [79]  (0.000 ns)
+	'shl' operation 32 bit ('shl_ln1046', firmware/nnet_utils/nnet_aria.h:1046) [90]  (0.000 ns)
+	'add' operation 32 bit ('add_ln1046', firmware/nnet_utils/nnet_aria.h:1046) [91]  (1.016 ns)
+	'add' operation 30 bit ('required_words', firmware/nnet_utils/nnet_aria.h:1053) [94]  (0.985 ns)
+	'icmp' operation 1 bit ('icmp_ln1055', firmware/nnet_utils/nnet_aria.h:1055) [101]  (1.016 ns)
+	'or' operation 1 bit ('or_ln1055', firmware/nnet_utils/nnet_aria.h:1055) [102]  (0.282 ns)
+	'store' operation 0 bit ('input_words_write_ln1039', firmware/nnet_utils/nnet_aria.h:1039) of variable 'input_words', firmware/nnet_utils/nnet_aria.h:1070 on local variable 'input_words', firmware/nnet_utils/nnet_aria.h:1039 [331]  (0.427 ns)
+	'load' operation 32 bit ('input_words', firmware/nnet_utils/nnet_aria.h:1072) on local variable 'input_words', firmware/nnet_utils/nnet_aria.h:1039 [334]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln1072', firmware/nnet_utils/nnet_aria.h:1072) [335]  (1.016 ns)
+	'xor' operation 1 bit ('xor_ln1072', firmware/nnet_utils/nnet_aria.h:1072) [336]  (0.000 ns)
+	'and' operation 1 bit ('and_ln1072', firmware/nnet_utils/nnet_aria.h:1072) [337]  (0.282 ns)
+	'store' operation 0 bit ('pool_write_ln1040', firmware/nnet_utils/nnet_aria.h:1040) of variable 'pool', firmware/nnet_utils/nnet_aria.h:1079 on local variable 'pool', firmware/nnet_utils/nnet_aria.h:1040 [3787]  (0.427 ns)
 	blocking operation 0.282 ns on control path)
 
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.57 seconds. CPU system time: 0.03 seconds. Elapsed time: 1.61 seconds; current allocated memory: 541.379 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.33 seconds. CPU system time: 0.01 seconds. Elapsed time: 2.35 seconds; current allocated memory: 656.887 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.33 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.34 seconds; current allocated memory: 541.379 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.59 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.6 seconds; current allocated memory: 656.887 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s' 
+INFO: [HLS 200-42] -- Implementing module 'interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'InterleavedRows'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'InterleavedRows'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.3 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.31 seconds; current allocated memory: 666.250 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.39 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.39 seconds; current allocated memory: 666.250 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'ReusePhases'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 10, loop 'ReusePhases'
-WARNING: [HLS 200-871] Estimated clock period (4.143 ns) exceeds the target (target clock period: 5.000 ns, clock uncertainty: 1.350 ns, effective delay budget: 3.650 ns).
-WARNING: [HLS 200-1016] The critical path in module 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s' consists of the following:
-	'store' operation 0 bit ('row_write_ln1483', firmware/nnet_utils/ravel_affine.h:1483) of constant 0 on local variable 'row', firmware/nnet_utils/ravel_affine.h:1483 [489]  (0.427 ns)
-	'load' operation 32 bit ('row', firmware/nnet_utils/ravel_affine.h:1487) on local variable 'row', firmware/nnet_utils/ravel_affine.h:1483 [498]  (0.000 ns)
-	'add' operation 32 bit ('add_ln1487', firmware/nnet_utils/ravel_affine.h:1487) [508]  (1.016 ns)
-	'icmp' operation 1 bit ('icmp_ln1487', firmware/nnet_utils/ravel_affine.h:1487) [509]  (1.016 ns)
-	'and' operation 1 bit ('ready', firmware/nnet_utils/ravel_affine.h:1487) [511]  (0.282 ns)
-	'and' operation 1 bit ('and_ln1518', firmware/nnet_utils/ravel_affine.h:1518) [5525]  (0.282 ns)
-	'or' operation 1 bit ('or_ln1518', firmware/nnet_utils/ravel_affine.h:1518) [5527]  (0.282 ns)
-	'select' operation 32 bit ('row', firmware/nnet_utils/ravel_affine.h:1518) [5535]  (0.411 ns)
-	'store' operation 0 bit ('row_write_ln1483', firmware/nnet_utils/ravel_affine.h:1483) of variable 'row', firmware/nnet_utils/ravel_affine.h:1518 on local variable 'row', firmware/nnet_utils/ravel_affine.h:1483 [5536]  (0.427 ns)
-
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'ReusePhases'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.54 seconds. CPU system time: 0.02 seconds. Elapsed time: 2.56 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.88 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.9 seconds; current allocated memory: 682.051 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1.05 seconds. CPU system time: 0 seconds. Elapsed time: 1.06 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.2 seconds. CPU system time: 0 seconds. Elapsed time: 0.2 seconds; current allocated memory: 682.051 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'ReLUActLoop'.
-INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'ReLUActLoop'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.3 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.31 seconds; current allocated memory: 585.547 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 585.547 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s' 
+INFO: [HLS 200-42] -- Implementing module 'finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'PoolWords'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'PoolWords'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.24 seconds. CPU system time: 0 seconds. Elapsed time: 0.25 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 682.051 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 682.051 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues' 
+INFO: [HLS 200-42] -- Implementing module 'dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'DenseValues'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'DenseValues'
+INFO: [SCHED 204-61] Pipelining function 'dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 0, Final II = 1, Depth = 2, function 'dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.17 seconds. CPU system time: 0 seconds. Elapsed time: 0.17 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 682.051 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 682.051 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s' 
+INFO: [HLS 200-42] -- Implementing module 'dense_matrix_short_stream_Pipeline_DenseMatrix' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'DenseMatrix'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'DenseMatrix'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.44 seconds; current allocated memory: 689.508 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.27 seconds. CPU system time: 0 seconds. Elapsed time: 0.27 seconds; current allocated memory: 689.508 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 689.508 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 689.508 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.17 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 697.691 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 713.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'dense_latency_wrapper<ap_fixed,ap_fixed<12,8,0,0,0>,config17>'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, function 'dense_latency_wrapper<ap_fixed,ap_fixed<12,8,0,0,0>,config17>'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.19 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 713.613 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Starting global binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 713.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 713.613 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 713.613 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'cnn_core' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 713.613 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 585.547 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 713.613 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-104] Estimated max fanout for 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s' is 5628 from HDL expression: ap_rst
-INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_10_1_1': 32 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'phara_pool_aligned_hybrid_p8_cl_array_array_array_array_config3_config5_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.29 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.29 seconds; current allocated memory: 588.477 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s' pipeline 'ConvertInput' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0 seconds. Elapsed time: 0.15 seconds; current allocated memory: 717.914 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'phara_pool_aligned_hybrid_p8_scheduled_cl' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s' pipeline 'ReusePhases' pipeline type 'loop pipeline'
-INFO: [HLS 200-1553] Disabling free running pipeline (frp) architecture on pipeline 'ReusePhases' in module 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s', because the estimated Stream Port Number is 29, which is bigger than the frp_stream_port_number threshold of 20.
-INFO: [RTGEN 206-104] Estimated max fanout for 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s' is 17786 from HDL expression: ap_rst
-INFO: [RTGEN 206-100] Finished creating RTL model for 'shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.86 seconds. CPU system time: 0.07 seconds. Elapsed time: 0.93 seconds; current allocated memory: 671.270 MB.
+INFO: [RTGEN 206-104] Estimated max fanout for 'phara_pool_aligned_hybrid_p8_scheduled_cl' is 6303 from HDL expression: ap_rst
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_10_1_1': 36 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'phara_pool_aligned_hybrid_p8_scheduled_cl'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.35 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.37 seconds; current allocated memory: 755.066 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s' pipeline 'ReLUActLoop' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.92 seconds. CPU system time: 0.08 seconds. Elapsed time: 1 seconds; current allocated memory: 750.879 MB.
+INFO: [RTGEN 206-104] Estimated max fanout for 'interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s' is 9544 from HDL expression: ap_rst
+INFO: [RTGEN 206-100] Finished creating RTL model for 'interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.94 seconds. CPU system time: 0.06 seconds. Elapsed time: 1 seconds; current allocated memory: 835.500 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s' pipeline 'PoolWords' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.19 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.21 seconds; current allocated memory: 768.781 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s' pipeline 'ReusePhases' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.84 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.9 seconds; current allocated memory: 912.672 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues' 
+INFO: [HLS 200-10] -- Generating RTL for module 'finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SYN 201-210] Renamed object name 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues_w12_ravel_packed_ROM_AUTO_1R' to 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues_w12_rbkb' due to the length limit 80
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues' pipeline 'DenseValues' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_10s_6s_11s_16_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_10s_6s_16s_17_1_1': 16 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mac_muladd_10s_6s_17s_17_1_1': 15 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_10s_6s_16_1_1': 15 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues'.
-INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_wide_stream_array_array_ap_fixed_1u_config12_Pipeline_DenseValues_w12_rbkb' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.3 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.31 seconds; current allocated memory: 797.062 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s' pipeline 'PoolWords' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.44 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.47 seconds; current allocated memory: 961.273 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s' 
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_s'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 800.336 MB.
+WARNING: [HLS 200-1967] Disabling free running pipeline (frp) architecture on pipeline 'dense_separate_sum<ap_uint<3>, 3u, 4u, 3u, 8u, 2u>' in module 'dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s', because free running pipeline(frp) can only be called from a dataflow region. Calling from a pipeline or a sequential region is not supported.
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_27s_3ns_30ns_31_1_0': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_27s_3ns_31s_31_1_0': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.15 seconds; current allocated memory: 975.750 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_matrix_short_stream_Pipeline_DenseMatrix' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_AUTO_1R' to 'dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs' due to the length limit 80
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dense_matrix_short_stream_Pipeline_DenseMatrix' pipeline 'DenseMatrix' pipeline type 'loop pipeline'
+INFO: [HLS 200-1552] Enabling free running pipeline (frp) architecture on pipeline 'DenseMatrix' in module 'dense_matrix_short_stream_Pipeline_DenseMatrix'. Estimated max control fanout for pipeline is 6651.
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_2_15_1_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_matrix_short_stream_Pipeline_DenseMatrix'.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.32 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.33 seconds; current allocated memory: 985.258 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.45 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.48 seconds; current allocated memory: 1.003 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0 seconds. Elapsed time: 0.16 seconds; current allocated memory: 1.018 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_5s_16_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_6s_17_1_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_7ns_18_1_1': 5 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_7s_17_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_7s_18_1_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_8ns_18_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_11s_8ns_19_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.31 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.33 seconds; current allocated memory: 1.028 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 1.056 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'cnn_core' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
 INFO: [RTGEN 206-500] Setting interface mode on port 'cnn_core/waveform' to 'axis' (register, both mode).
-INFO: [RTGEN 206-500] Setting interface mode on port 'cnn_core/layer12_out' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'cnn_core/layer17_out' to 'axis' (register, both mode).
 INFO: [RTGEN 206-500] Setting interface mode on function 'cnn_core' to 'ap_ctrl_hs'.
-INFO: [SYN 201-210] Renamed object name 'start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2d_1_2u_U0' to 'start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud' due to the length limit 80
-INFO: [SYN 201-210] Renamed object name 'start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8_U0' to 'start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe' due to the length limit 80
+WARNING: [HLS 200-656] Deadlocks can occur since process convert_input<array<ap_fixed,32u>,array<ap_fixed<10,4,0,2,0>,32u>,32u> is instantiated in a dataflow region with ap_ctrl_none or without start propagation and contains an auto-rewind pipeline.
+INFO: [SYN 201-210] Renamed object name 'start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_U0' to 'start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_U0' to 'start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM' due to the length limit 80
 INFO: [RTGEN 206-100] Finished creating RTL model for 'cnn_core'.
-INFO: [RTMG 210-285] Implementing FIFO 'layer5_out_x4_U(cnn_core_fifo_w480_d4_A)' using Vivado Default RAMs.
-INFO: [RTMG 210-285] Implementing FIFO 'layer7_out_U(cnn_core_fifo_w912_d4_A)' using Vivado Default RAMs.
-INFO: [RTMG 210-285] Implementing FIFO 'layer8_out_U(cnn_core_fifo_w864_d4_A)' using Vivado Default RAMs.
-INFO: [RTMG 210-285] Implementing FIFO 'layer9_out_U(cnn_core_fifo_w480_d4_A)' using Vivado Default RAMs.
-INFO: [RTMG 210-285] Implementing FIFO 'start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud_U(cnn_core_start_for_shared_conv_array_array_ap_fixed_48u_config7_4u_ravel_matrix_conv2dcud)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe_U(cnn_core_start_for_relu_array_ap_fixed_48u_array_ap_ufixed_18_8_5_3_0_48u_relu_config8dEe)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0_U(cnn_core_start_for_scheduled_pool_array_array_ap_fixed_10_5_0_2_0_48u_config9_4u_U0)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0_U(cnn_core_start_for_dense_wide_stream_array_array_ap_fixed_21_11_5_3_0_1u_config12_U0)' using Shift Registers.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 818.477 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.37 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.39 seconds; current allocated memory: 819.434 MB.
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.62 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.63 seconds; current allocated memory: 832.180 MB.
+INFO: [RTMG 210-285] Implementing FIFO 'waveform_quantized_U(cnn_core_fifo_w320_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'layer5_out_x4_U(cnn_core_fifo_w432_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'layer7_out_U(cnn_core_fifo_w384_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'layer9_out_U(cnn_core_fifo_w256_d4_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'layer11_out_U(cnn_core_fifo_w256_d4_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'layer14_out_U(cnn_core_fifo_w480_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'layer15_out_U(cnn_core_fifo_w352_d4_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0_U(cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0_U(cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0_U(cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0_U(cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC_U(cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM_U(cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0_U(cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 1.061 GB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.42 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.43 seconds; current allocated memory: 1.063 GB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.99 seconds. CPU system time: 0.01 seconds. Elapsed time: 1 seconds; current allocated memory: 1.071 GB.
 INFO: [VHDL 208-304] Generating VHDL RTL for cnn_core.
 INFO: [VLOG 209-307] Generating Verilog RTL for cnn_core.
 INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
-INFO: [HLS 200-789] **** Estimated Fmax: 233.16 MHz
-INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 52.16 seconds. CPU system time: 1.24 seconds. Elapsed time: 54.97 seconds; current allocated memory: 549.707 MB.
+INFO: [HLS 200-789] **** Estimated Fmax: 174.42 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 57.45 seconds. CPU system time: 1.65 seconds. Elapsed time: 61.84 seconds; current allocated memory: 814.145 MB.
 INFO: [HLS 200-1510] Running: add_files -tb cnn_core_test.cpp -cflags -std=c++0x -DRTL_SIM 
 INFO: [HLS 200-10] Adding test bench file 'cnn_core_test.cpp' to the project
 INFO: [HLS 200-1510] Running: cosim_design -trace_level all -setup 
@@ -409,7 +595,7 @@ INFO: [COSIM 212-302] Starting C TB testing ...
 INFO: [COSIM 212-333] Generating C post check test bench ...
 INFO: [COSIM 212-12] Generating RTL test bench ...
 INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
-INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 10.96 seconds. CPU system time: 1.05 seconds. Elapsed time: 12.06 seconds; current allocated memory: 11.109 MB.
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 15.26 seconds. CPU system time: 1.34 seconds. Elapsed time: 16.62 seconds; current allocated memory: 5.500 MB.
 INFO: [COSIM 212-302] Starting C TB testing ...  
 INFO: [COSIM 212-323] Starting verilog simulation...
 INFO: [COSIM 212-15] Starting XSIM ...
@@ -417,4 +603,4 @@ INFO: [COSIM 212-316] Starting C post checking ...
 INFO: [HLS 200-1510] Running: export_design -format ip_catalog -version 1.0.0 
 INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
 INFO: [HLS 200-802] Generated output file cnn_core_prj/solution1/impl/export.zip
-INFO: [HLS 200-111] Finished Command export_design CPU user time: 8.99 seconds. CPU system time: 0.37 seconds. Elapsed time: 19.03 seconds; current allocated memory: 2.434 MB.
+INFO: [HLS 200-111] Finished Command export_design CPU user time: 10.5 seconds. CPU system time: 0.37 seconds. Elapsed time: 20.29 seconds; current allocated memory: 10.762 MB.

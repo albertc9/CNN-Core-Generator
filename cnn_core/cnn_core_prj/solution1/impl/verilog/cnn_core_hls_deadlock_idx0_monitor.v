@@ -4,8 +4,8 @@ module cnn_core_hls_deadlock_idx0_monitor ( // for module cnn_core_cnn_core_inst
     input wire clock,
     input wire reset,
     input wire [1:0] axis_block_sigs,
-    input wire [7:0] inst_idle_sigs,
-    input wire [4:0] inst_block_sigs,
+    input wire [10:0] inst_idle_sigs,
+    input wire [7:0] inst_block_sigs,
     output wire block
 );
 
@@ -13,9 +13,9 @@ module cnn_core_hls_deadlock_idx0_monitor ( // for module cnn_core_cnn_core_inst
 reg monitor_find_block;
 wire idx1_block;
 wire idx2_block;
-wire [4:0] process_idle_vec;
-wire [4:0] process_chan_block_vec;
-wire [4:0] process_axis_block_vec;
+wire [7:0] process_idle_vec;
+wire [7:0] process_chan_block_vec;
+wire [7:0] process_axis_block_vec;
 wire df_has_axis_block;
 wire all_process_stop;
 
@@ -34,11 +34,20 @@ assign process_chan_block_vec[2] = inst_block_sigs[2];
 assign process_axis_block_vec[3] = 1'b0;
 assign process_idle_vec[3] = inst_idle_sigs[3];
 assign process_chan_block_vec[3] = inst_block_sigs[3];
-assign process_axis_block_vec[4] = idx2_block & (1'b0 | axis_block_sigs[1]);
+assign process_axis_block_vec[4] = 1'b0;
 assign process_idle_vec[4] = inst_idle_sigs[4];
 assign process_chan_block_vec[4] = inst_block_sigs[4];
+assign process_axis_block_vec[5] = 1'b0;
+assign process_idle_vec[5] = inst_idle_sigs[5];
+assign process_chan_block_vec[5] = inst_block_sigs[5];
+assign process_axis_block_vec[6] = 1'b0;
+assign process_idle_vec[6] = inst_idle_sigs[6];
+assign process_chan_block_vec[6] = inst_block_sigs[6];
+assign process_axis_block_vec[7] = idx2_block & (1'b0 | axis_block_sigs[1]);
+assign process_idle_vec[7] = inst_idle_sigs[7];
+assign process_chan_block_vec[7] = inst_block_sigs[7];
 assign df_has_axis_block = |{process_axis_block_vec};
-assign all_process_stop = (process_idle_vec[0] | process_chan_block_vec[0] | process_axis_block_vec[0]) & (process_idle_vec[1] | process_chan_block_vec[1] | process_axis_block_vec[1]) & (process_idle_vec[2] | process_chan_block_vec[2] | process_axis_block_vec[2]) & (process_idle_vec[3] | process_chan_block_vec[3] | process_axis_block_vec[3]) & (process_idle_vec[4] | process_chan_block_vec[4] | process_axis_block_vec[4]);
+assign all_process_stop = (process_idle_vec[0] | process_chan_block_vec[0] | process_axis_block_vec[0]) & (process_idle_vec[1] | process_chan_block_vec[1] | process_axis_block_vec[1]) & (process_idle_vec[2] | process_chan_block_vec[2] | process_axis_block_vec[2]) & (process_idle_vec[3] | process_chan_block_vec[3] | process_axis_block_vec[3]) & (process_idle_vec[4] | process_chan_block_vec[4] | process_axis_block_vec[4]) & (process_idle_vec[5] | process_chan_block_vec[5] | process_axis_block_vec[5]) & (process_idle_vec[6] | process_chan_block_vec[6] | process_axis_block_vec[6]) & (process_idle_vec[7] | process_chan_block_vec[7] | process_axis_block_vec[7]);
 
 always @(posedge clock) begin
     if (reset == 1'b1)

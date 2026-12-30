@@ -45,7 +45,21 @@ HLSConfig:
       Precision:
         result: auto
       Trace: false
-    q_conv2d_1_relu:
+    q_conv2d_2:
+      ConvImplementation: LineBuffer
+      ParallelizationFactor: 1
+      Precision:
+        accum: auto
+        bias: auto
+        result: auto
+        weight: auto
+      ReuseFactor: 1
+      Trace: false
+    q_conv2d_2_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_conv2d_2_relu:
       Precision:
         result: auto
         table: fixed<18,8,TRN,WRAP,0>
@@ -71,9 +85,32 @@ HLSConfig:
         weight: auto
       ReuseFactor: 1
       Trace: false
+    q_dense_1:
+      Precision:
+        accum: auto
+        bias: auto
+        result: auto
+        weight: auto
+      ReuseFactor: 1
+      Trace: false
+    q_dense_1_iq:
+      Precision:
+        result: auto
+      Trace: false
+    q_dense_1_oq:
+      Precision:
+        result: auto
+      Trace: false
     q_dense_iq:
       Precision:
         result: auto
+      Trace: false
+    relu_hidden:
+      Precision:
+        result: auto
+        table: fixed<18,8,TRN,WRAP,0>
+      ReuseFactor: 1
+      TableSize: 1024
       Trace: false
     waveform:
       Precision:
@@ -98,11 +135,11 @@ KerasModel: !keras_model 'keras_model.keras'
 OutputDir: .
 OutputPredictions: null
 OutputShapes:
-  layer12_out:
+  layer17_out:
   - 1
 Part: xcku5p-ffvb676-2-e
 ProjectName: cnn_core
-Stamp: b792f9a5199e0bb7
+Stamp: d219bf0366830ea7
 Version: 1.0.0
 WriterConfig:
   Namespace: null

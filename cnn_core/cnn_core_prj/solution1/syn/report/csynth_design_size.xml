@@ -2,62 +2,92 @@
     <item name="Total Instructions per Compilation Phase">
         <table>
             <keys size="4">Phase, Step, Instructions, Description</keys>
-            <column name="Compile/Link">, 198512 *, After all functions are compiled and linked into a single design</column>
+            <column name="Compile/Link">, 116787 *, After all functions are compiled and linked into a single design</column>
             <column name="">, , </column>
             <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
-            <column name="">(1) unroll,  44071, user unroll pragmas are applied</column>
-            <column name="">(2) simplification,  28106, simplification of applied user unroll pragmas</column>
-            <column name="">(3) inline,  27098, user inline pragmas are applied</column>
-            <column name="">(4) simplification,  25571, simplification of applied user inline pragmas</column>
+            <column name="">(1) unroll,  66087, user unroll pragmas are applied</column>
+            <column name="">(2) simplification,  39943, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline,  38351, user inline pragmas are applied</column>
+            <column name="">(4) simplification,  35393, simplification of applied user inline pragmas</column>
             <column name="">, , </column>
             <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(1) array partition,  28937, user array partition pragmas are applied</column>
-            <column name="">(2) simplification,  23299, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
-            <column name="">(3) aggregate/disaggregate ,  23307, user struct aggregate/disaggregate pragmas are applied</column>
-            <column name="">(4) array reshape,  25799, apply array reshape pragmas</column>
-            <column name="">(5) access patterns,  26110, array access pattern optmizations</column>
+            <column name="">(1) array partition,  43187, user array partition pragmas are applied</column>
+            <column name="">(2) simplification,  30925, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate ,  30939, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape,  35060, apply array reshape pragmas</column>
+            <column name="">(5) access patterns,  36181, array access pattern optmizations</column>
             <column name="">, , </column>
             <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
-            <column name="">(1) loop simplification,  25746, loop and instruction simplification</column>
-            <column name="">(2) parallelization,  25746, loops are unrolled or pipelined to meet performance targets</column>
-            <column name="">(3) array partition,  25710, arrays are partitioned to meet performance targets</column>
-            <column name="">(4) simplification,  25494, simplification of design after performance transformations</column>
+            <column name="">(1) loop simplification,  33990, loop and instruction simplification</column>
+            <column name="">(2) parallelization,  33940, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition,  33920, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification,  33187, simplification of design after performance transformations</column>
             <column name="">, , </column>
             <column name="HW Transforms">, , After hardware transfomations</column>
-            <column name="">(1) lowering,  26223, initial conversion to HW specific instructions</column>
-            <column name="">(2) optimizations,  26601, high level synthesis optimizations</column>
+            <column name="">(1) lowering,  32514, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations,  33376, high level synthesis optimizations</column>
         </table>
     </item>
     <item name="Instructions per Function for each Compilation Phase">
         <hiertable>
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
-                <row id="0" col0="cnn_core" col1="cnn_core.cpp:8" col2="198512" col2_note="*" col3="25571" col4="26110" col5="25494" col6="26601">
-                    <row id="17" col0="phara_pool_aligned_hybrid_p8_cl&lt;nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;17, 6, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_ufixed&lt;16, 5, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config3, config5&gt;" col1="nnet_aria.h:841" col2="37034" col3="7833" col4="7184" col5="6860" col6="6908">
-                        <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="3" col3="" col4="" col5="" col6=""/>
-                        <row id="16" col0="phara_pool_aligned_hybrid_compute&lt;16, nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;17, 6, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_ufixed&lt;16, 5, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config3&gt;" col1="nnet_aria.h:703" col2="36947" col3="" col4="" col5="" col6="">
-                            <row id="14" col0="phara_affine_graph&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;17, 6, AP_TRN, AP_WRAP, 0&gt; &gt;" col1="nnet_aria.h:340" col2="36304" col3="" col4="" col5="" col6=""/>
-                            <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="3" col3="" col4="" col5="" col6=""/>
+                <row id="0" col0="cnn_core" col1="cnn_core.cpp:22" col2="116787" col2_note="*" col3="35393" col4="36181" col5="33187" col6="33376">
+                    <row id="33" col0="convert_input&lt;nnet::array&lt;ap_fixed&lt;10, 5, AP_TRN, AP_WRAP, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;10, 4, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, 32&gt;" col1="nnet_aria.h:14" col2="231" col3="1229" col4="1162" col5="1162" col6="1194">
+                        <row id="5" col0="operator[]" col1="nnet_types.h:19" col2="3" col3="" col4="" col5="" col6=""/>
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="3" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="1" col0="phara_pool_aligned_hybrid_p8_scheduled_cl&lt;nnet::array&lt;ap_fixed&lt;10, 4, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;18, 5, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_ufixed&lt;17, 4, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;9, 3, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config3, config5&gt;" col1="nnet_aria.h:1004" col2="38739" col3="9414" col4="8944" col5="8620" col6="8665">
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="3" col3="" col4="" col5="" col6=""/>
+                        <row id="8" col0="phara_pool_aligned_hybrid_compute&lt;16, nnet::array&lt;ap_fixed&lt;10, 4, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;18, 5, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_ufixed&lt;17, 4, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;9, 3, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config3&gt;" col1="nnet_aria.h:784" col2="38641" col3="" col4="" col5="" col6="">
+                            <row id="28" col0="phara_affine_graph&lt;ap_fixed&lt;10, 4, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;18, 5, AP_TRN, AP_WRAP, 0&gt; &gt;" col1="nnet_aria.h:359" col2="37956" col3="" col4="" col5="" col6=""/>
+                            <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="3" col3="" col4="" col5="" col6=""/>
                         </row>
                     </row>
-                    <row id="4" col0="shared_conv&lt;nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;19, 9, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, config7, 4, ravel_matrix_conv2d_1, 2&gt;" col1="ravel_affine.h:1470" col2="159886" col3="13471" col4="14207" col5="13918" col6="13963">
-                        <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
-                        <row id="18" col0="apply&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, config7_mult&gt;" col1="ravel_affine.h:5" col2="159672" col3="" col4="" col5="" col6=""/>
-                        <row id="3" col0="cast&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;19, 9, AP_TRN, AP_WRAP, 0&gt;, config7_mult&gt;" col1="nnet_mult.h:110" col2="3" col3="" col4="" col5="" col6=""/>
-                    </row>
-                    <row id="7" col0="relu&lt;nnet::array&lt;ap_fixed&lt;19, 9, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_ufixed&lt;18, 8, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, relu_config8&gt;" col1="nnet_activation_stream.h:39" col2="266" col3="1210" col4="1402" col5="1402" col6="2359">
-                        <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="12" col2_disp="    12 (4 calls)" col3="" col4="" col5="" col6=""/>
-                    </row>
-                    <row id="8" col0="scheduled_pool&lt;nnet::array&lt;ap_ufixed&lt;18, 8, AP_TRN, AP_WRAP, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config9, 4&gt;" col1="ravel_windows.h:84" col2="501" col3="2279" col4="2272" col5="2272" col6="2317">
-                        <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
-                    </row>
-                    <row id="9" col0="dense_wide_stream&lt;nnet::array&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;21, 11, AP_TRN, AP_WRAP, 0&gt;, 1&gt;, config12&gt;" col1="nnet_aria.h:918" col2="765" col3="739" col4="1025" col5="1022" col6="1025">
-                        <row id="15" col0="operator=" col1="nnet_types.h:21" col2="28" col3="" col4="" col5="" col6="">
+                    <row id="10" col0="interleaved_conv&lt;nnet::array&lt;ap_fixed&lt;9, 3, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;8, 1, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, config7, 4, ravel_matrix_conv2d_1, 2&gt;" col1="ravel_affine.h:988" col2="38738" col3="6496" col4="7011" col5="5977" col6="5950">
+                        <row id="31" col0="operator=" col1="nnet_types.h:21" col2="28" col3="" col4="" col5="" col6="">
                             <row id="5" col0="operator[]" col1="nnet_types.h:19" col2="3" col3="" col4="" col5="" col6=""/>
                         </row>
-                        <row id="11" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
-                        <row id="2" col0="product" col1="nnet_mult.h:70" col2="141" col3="" col4="" col5="" col6=""/>
-                        <row id="10" col0="cast&lt;ap_fixed&lt;10, 5, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;21, 11, AP_TRN, AP_WRAP, 0&gt;, config12&gt;" col1="nnet_mult.h:110" col2="3" col3="" col4="" col5="" col6=""/>
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="12" col2_disp="    12 (4 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="27" col0="apply&lt;ap_fixed&lt;9, 3, AP_RND, AP_SAT_SYM, 0&gt;, config7_mult&gt;" col1="ravel_affine.h:5" col2="37653" col3="" col4="" col5="" col6=""/>
+                        <row id="12" col0="cast&lt;ap_fixed&lt;9, 3, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;8, 1, AP_RND, AP_SAT_SYM, 0&gt;, config7_mult&gt;" col1="nnet_mult.h:110" col2="386" col3="1440" col3_disp="1,440 (24 calls)" col4="1440" col4_disp="1,440 (24 calls)" col5="" col6=""/>
+                        <row id="14" col0="finish" col1="ravel_windows.h:10" col2="3" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="30" col0="shared_conv&lt;nnet::array&lt;ap_fixed&lt;8, 1, AP_RND, AP_SAT_SYM, 0&gt;, 48&gt;, nnet::array&lt;ap_fixed&lt;4, 1, AP_RND, AP_SAT_SYM, 0&gt;, 64&gt;, config19, 4, ravel_matrix_conv2d_2, 2&gt;" col1="ravel_affine.h:923" col2="35152" col3="4398" col4="5419" col5="4941" col6="4954">
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="6" col0="apply&lt;ap_fixed&lt;8, 1, AP_RND, AP_SAT_SYM, 0&gt;, config19_mult&gt;" col1="ravel_affine.h:515" col2="34353" col3="" col4="" col5="" col6=""/>
+                        <row id="4" col0="cast&lt;ap_fixed&lt;8, 1, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;16, 4, AP_TRN, AP_WRAP, 0&gt;, config19_mult&gt;" col1="nnet_mult.h:110" col2="3" col3="" col4="" col5="" col6=""/>
+                        <row id="2" col0="finish" col1="cnn_core.cpp:12" col2="583" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="23" col0="finished_pool&lt;nnet::array&lt;ap_fixed&lt;4, 1, AP_RND, AP_SAT_SYM, 0&gt;, 64&gt;, config11, 4&gt;" col1="ravel_windows.h:123" col2="123" col3="1239" col4="1232" col5="1232" col6="1293">
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="20" col0="dense_matrix_short_stream&lt;nnet::array&lt;ap_fixed&lt;4, 1, AP_RND, AP_SAT_SYM, 0&gt;, 64&gt;, nnet::array&lt;ap_fixed&lt;15, 9, AP_TRN, AP_WRAP, 0&gt;, 32&gt;, config14, w14_ravel_matrix_form&gt;" col1="ravel_dense.h:54" col2="1718" col3="9539" col4="9342" col5="8274" col6="8302">
+                        <row id="31" col0="operator=" col1="nnet_types.h:21" col2="28" col3="" col4="" col5="" col6="">
+                            <row id="5" col0="operator[]" col1="nnet_types.h:19" col2="3" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="3" col0="dense_separate_sum&lt;ap_uint&lt;3&gt;, 3, 4, 3, 8, 2&gt;" col1="ravel_dense.h:42" col2="562" col3="4288" col3_disp="4,288 (64 calls)" col4="4032" col4_disp="4,032 (64 calls)" col5="3776" col5_disp="3,776 (64 calls)" col6="3904" col6_disp="3,904 (64 calls)">
+                            <row id="18" col0="dense_packed_sum&lt;ap_uint&lt;3&gt;, 3, 4, 3, 8, 2&gt;" col1="ravel_dense.h:15" col2="555" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="17" col0="cast&lt;ap_fixed&lt;4, 1, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;15, 9, AP_TRN, AP_WRAP, 0&gt;, config14&gt;" col1="nnet_mult.h:110" col2="3" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="21" col0="relu&lt;nnet::array&lt;ap_fixed&lt;15, 9, AP_TRN, AP_WRAP, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, relu_config15&gt;" col1="nnet_activation_stream.h:39" col2="871" col3="2405" col4="2277" col5="2277" col6="2302">
+                        <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="12" col2_disp="    12 (4 calls)" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="19" col0="dense&lt;nnet::array&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, nnet::array&lt;ap_fixed&lt;12, 8, AP_RND, AP_SAT, 0&gt;, 1&gt;, config17&gt;" col1="nnet_dense_stream.h:82" col2="1116" col3="609" col4="762" col5="664" col6="664">
+                        <row id="15" col0="data_prepare&lt;nnet::array&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, 32&gt;, config17&gt;" col1="nnet_dense_stream.h:28" col2="75" col3="" col4="" col5="" col6="">
+                            <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        </row>
+                        <row id="16" col0="dense_latency_wrapper&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;12, 8, AP_RND, AP_SAT, 0&gt;, config17&gt;" col1="nnet_dense_stream.h:13" col2="950" col3="500" col4="465" col5="431" col6="432">
+                            <row id="9" col0="dense_latency&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;12, 8, AP_RND, AP_SAT, 0&gt;, config17&gt;" col1="nnet_dense_latency.h:13" col2="948" col3="498" col4="463" col5="" col6="">
+                                <row id="11" col0="product" col1="nnet_mult.h:70" col2="141" col3="" col4="" col5="" col6=""/>
+                                <row id="34" col0="cast&lt;ap_fixed&lt;11, 6, AP_RND, AP_SAT_SYM, 0&gt;, ap_fixed&lt;12, 8, AP_RND, AP_SAT, 0&gt;, config17&gt;" col1="nnet_mult.h:110" col2="366" col3="" col4="" col5="" col6=""/>
+                            </row>
+                        </row>
+                        <row id="13" col0="res_write&lt;nnet::array&lt;ap_fixed&lt;12, 8, AP_RND, AP_SAT, 0&gt;, 1&gt;, config17&gt;" col1="nnet_dense_stream.h:53" col2="71" col3="" col4="" col5="" col6="">
+                            <row id="7" col0="operator[]" col1="nnet_types.h:17" col2="6" col2_disp="     6 (2 calls)" col3="" col4="" col5="" col6=""/>
+                        </row>
                     </row>
                 </row>
             </rows>
